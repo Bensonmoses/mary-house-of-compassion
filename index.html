@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Andhra tiffins, meals, juices, fruits, groceries and travels in Oduru. Profits support the children of Mary House of Compassion Trust.">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Mary House of Compassion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Noto+Sans+Telugu:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm village kitchen & service shop that funds a children's home
+   IDEA an Andhra banana-leaf meal served on a sapphire table, gold like temple-free festive brass
+   PICTURE a top-down banana leaf with rice, curries and a tumbler, drawn large in the hero
+   COLOUR ground white / night navy, ink deep sapphire, sapphire field, gold accent, leaf green
+   TYPE Baloo Tammudu 2 display (Telugu + Latin) + Inter / Noto Sans Telugu text
+   LAYOUT laptop: title + buttons left, leaf right; phone: title, leaf, then the six service tiles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081633);--ink:light-dark(#0b1f47,#eef3ff);--soft:light-dark(#4a5b7d,#b7c4e3);--sap:#0f2f6b;--sap2:#1d4fa3;--gold:#f2c14e;--gold2:#d9a326;--leaf:#2f8a3c;--card:light-dark(#f3f6fc,#0f2350);--line:light-dark(#d9e1f0,#24396b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Telugu",system-ui,sans-serif;margin:0;overflow-x:clip}
+.te{font-family:"Noto Sans Telugu","Baloo Tammudu 2",sans-serif}
+h1,h2,h3,.brand{font-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif;letter-spacing:-.01em;line-height:1.08;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--sap);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sap);color:#fff;display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand small{display:block;font:600 12px/1.2 "Noto Sans Telugu",sans-serif;color:var(--gold)}
+.mark{width:38px;height:38px;flex:none}
+.btn{font:600 15px Inter,sans-serif;border-radius:999px;padding:10px 18px;border:2px solid var(--gold);cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.solid{background:var(--gold);color:#0b1f47}.btn.solid:hover{background:#ffd56b}
+.btn:focus-visible,.tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{background:var(--sap);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 40px}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:800}
+.hero .te{font-size:clamp(20px,2.4vw,26px);color:var(--gold);margin:8px 0 14px;font-weight:600}
+.hero p{color:#d6e2ff;max-width:34em;margin:0 0 18px}
+.pill{display:inline-block;background:rgba(242,193,78,.16);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.fig{position:relative;aspect-ratio:1/0.82;width:100%;max-width:520px;justify-self:center}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+main{padding-block:36px 48px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(28px,3.4vw,38px)}
+.sec-head p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;font:inherit;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.tile svg{width:64px;height:64px}
+.tile{position:relative}
+.tile h3{font-size:26px;font-weight:700}
+.tile .te{font-size:24px;font-weight:600;color:var(--ink);display:block;line-height:1.3}
+.badge{position:absolute;top:12px;right:12px;background:var(--gold);color:#0b1f47;font:700 12px Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:4px 10px}
+.badge.t{background:var(--sap2);color:#fff}
+.tag{display:inline-block;margin-left:8px;background:var(--gold);color:#0b1f47;font:700 11px Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:2px 8px;vertical-align:2px}
+.sec-head .te{font-size:clamp(24px,3vw,32px);font-weight:600;color:var(--ink)}
+.home-tile{margin-top:16px;width:100%;background:var(--sap);color:#fff;border-color:var(--gold);grid-template-columns:64px minmax(0,1fr) auto}
+.home-tile .te{color:var(--gold)}.home-tile .when{color:#d6e2ff}
+.home-tile .go{font:700 15px Inter,sans-serif;color:var(--gold);white-space:nowrap}
+.ob{display:grid;gap:18px}
+.ob section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ob h3{font-size:26px}.ob h3 .te{display:block;font-size:20px;color:var(--soft);margin-top:4px}
+.ob p{margin:10px 0 0}.ob p.te{color:var(--soft)}
+.live{font-size:13px;color:var(--soft);margin-top:12px}
+.big{font:800 64px/1 "Baloo Tammudu 2",sans-serif;color:var(--gold)}
+@media(max-width:640px){.home-tile{grid-template-columns:56px minmax(0,1fr)}.home-tile .go{grid-column:2}}
+.tile .when{font-size:13px;color:var(--gold2);font-weight:600;margin-top:4px;display:block}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.back{background:none;border:0;color:var(--sap2);font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+:root[data-theme=dark] .back{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:var(--gold)}}
+.dcard{background:var(--sap);color:#fff;border-radius:22px;padding:24px;position:sticky;top:90px}
+.dcard svg{width:96px;height:96px}
+.dcard h2{font-size:40px;margin-top:10px}
+.dcard .te{color:var(--gold);font-size:20px;font-weight:600}
+.dcard p{color:#d6e2ff;margin:12px 0}
+.dcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 18px;font-size:15px}
+.dcard dt{color:var(--gold);font-weight:600}.dcard dd{margin:0}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.items b{font-weight:600}.items .te{display:block;font-size:14px;color:var(--soft)}
+.price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.add{border:2px solid var(--gold2);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.add.on{background:var(--gold);border-color:var(--gold);color:#0b1f47}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.cause{background:var(--card);border-top:4px solid var(--gold)}
+.cause .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:32px}
+.cause h2{font-size:clamp(26px,3vw,34px)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font:800 30px "Baloo Tammudu 2",sans-serif;color:var(--sap2)}
+:root[data-theme=dark] .stat b{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--gold)}}
+footer{background:var(--sap);color:#d6e2ff;padding-block:28px;font-size:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+footer b{color:#fff;display:block;margin-bottom:4px}
+.modal{position:fixed;inset:0;background:rgba(5,14,36,.6);display:grid;place-items:center;z-index:40;padding:16px}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px;width:min(420px,100%);border-top:6px solid var(--gold)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:999px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;border-radius:999px;padding:10px;font:600 15px Inter,sans-serif;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--sap);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ok{background:#e7f6ea;color:#1d5e28;border-radius:12px;padding:12px;margin-top:12px;font-weight:600}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--gold);color:#0b1f47;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));font-weight:700;z-index:25}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.dcard{position:static}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);padding-block:20px 28px}.fig{max-width:340px}.grid{grid-template-columns:minmax(0,1fr)}.cause .in{grid-template-columns:minmax(0,1fr)}footer{grid-template-columns:minmax(0,1fr)}.brand{font-size:18px}.btn{padding:8px 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+
+<header class="pad">
+  <a class="brand" href="#">
+    <svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f2c14e"/><path d="M20 30s-9-5.5-9-11.5A4.8 4.8 0 0 1 20 16a4.8 4.8 0 0 1 9 2.5C29 24.5 20 30 20 30z" fill="#0f2f6b"/></svg>
+    <span>Mary House of Compassion<small>మేరీ హౌస్ ఆఫ్ కంపాషన్</small></span>
+  </a>
+  <button class="btn ghost" id="loginBtn">Login</button>
+  <button class="btn solid" id="signupBtn">Sign up</button>
+</header>
+
+<main class="pad" id="view"></main>
+
+<footer class="pad">
+  <div><b>Mary House of Compassion</b>Kitchen · Mart · Travels<br>Oduru, West Godavari, Andhra Pradesh</div>
+  <div><b>Order &amp; enquiries</b>WhatsApp / Call: +91 90000 00000<br>Open daily 6:30 AM – 9:30 PM</div>
+  <div><b>Supporting</b>Mary House of Compassion Trust<br>maryhouseofcompassiontrust@holyspiritprayerhouse.com</div>
+</footer>
+
+<div class="cartbar pad" id="cartbar" hidden><span id="cartTxt"></span><button class="btn" style="border-color:#0b1f47;background:#0b1f47;color:#fff" id="orderBtn">Order on WhatsApp</button></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="tabs"><button id="tLogin">Login</button><button id="tSignup">Sign up</button></div>
+    <h3 id="mTitle" style="font-size:26px"></h3>
+    <form id="authForm">
+      <div id="nameRow"><label for="fName">Full name</label><input id="fName" autocomplete="name"></div>
+      <label for="fPhone">Mobile number</label><input id="fPhone" inputmode="tel" placeholder="10-digit mobile" autocomplete="tel">
+      <div id="villRow"><label for="fVill">Village / area</label><input id="fVill" placeholder="e.g. Oduru"></div>
+      <div class="row"><button class="btn solid" type="submit" id="goBtn"></button><button class="btn" type="button" id="closeBtn" style="background:transparent;color:var(--ink)">Close</button></div>
+      <div id="msg"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+const ICON={
+ tiffins:'<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="26" fill="#d9e1f0"/><path d="M10 42 L32 10 L54 42z" fill="#e8a23a"/><path d="M18 42 L32 20 L46 42z" fill="#f6c770"/><circle cx="22" cy="48" r="7" fill="#fff" stroke="#c9d3e6" stroke-width="2"/><circle cx="42" cy="48" r="7" fill="#fff" stroke="#c9d3e6" stroke-width="2"/></svg>',
+ meals:'<svg viewBox="0 0 64 64"><path d="M4 34 C4 16 22 6 36 7 C52 8 61 20 60 34 C59 50 44 58 32 58 C16 58 4 48 4 34z" fill="#2f8a3c"/><ellipse cx="32" cy="38" rx="13" ry="9" fill="#fbf7ec"/><circle cx="18" cy="22" r="6" fill="#9c3d1d"/><circle cx="32" cy="17" r="6" fill="#e8a23a"/><circle cx="46" cy="22" r="6" fill="#c8481f"/></svg>',
+ juices:'<svg viewBox="0 0 64 64"><path d="M16 14 h32 l-4 44 h-24z" fill="#c9d3e6"/><path d="M18 24 h28 l-3 32 h-22z" fill="#f29b2e"/><circle cx="46" cy="14" r="9" fill="#9ccf4a"/><circle cx="46" cy="14" r="5" fill="#d6f08a"/><path d="M30 4 l4 22" stroke="#0f2f6b" stroke-width="3" stroke-linecap="round"/></svg>',
+ fruits:'<svg viewBox="0 0 64 64"><path d="M30 14 C44 12 56 26 52 42 C48 56 30 60 20 52 C10 44 14 16 30 14z" fill="#f2c14e"/><path d="M30 14 C34 8 40 6 44 7" stroke="#2f8a3c" stroke-width="3" fill="none"/><path d="M36 8 C44 2 52 6 50 10 C46 12 40 11 36 8z" fill="#2f8a3c"/><path d="M8 44 C14 50 26 50 30 40" stroke="#e9d64a" stroke-width="8" fill="none" stroke-linecap="round"/></svg>',
+ mart:'<svg viewBox="0 0 64 64"><path d="M12 22 h40 l-4 34 h-32z" fill="#1d4fa3"/><path d="M22 22 C22 10 42 10 42 22" stroke="#0f2f6b" stroke-width="4" fill="none"/><circle cx="26" cy="20" r="6" fill="#2f8a3c"/><rect x="33" y="10" width="8" height="14" rx="2" fill="#f2c14e"/><path d="M18 34 h28" stroke="#f2c14e" stroke-width="3"/></svg>',
+ travels:'<svg viewBox="0 0 64 64"><path d="M6 40 V24 C6 20 9 18 13 18 H44 C48 18 51 20 53 24 L58 34 V40z" fill="#f2c14e"/><path d="M14 23 h12 v9 h-12z M30 23 h12 v9 h-12z" fill="#c9d3e6"/><path d="M45 23 h4 l4 9 h-8z" fill="#c9d3e6"/><circle cx="18" cy="42" r="7" fill="#0f2f6b"/><circle cx="46" cy="42" r="7" fill="#0f2f6b"/><circle cx="18" cy="42" r="3" fill="#c9d3e6"/><circle cx="46" cy="42" r="3" fill="#c9d3e6"/></svg>'
+};
+const S=[
+ {id:'tiffins',en:'Tiffins',te:'టిఫిన్స్',when:'6:30 – 10:30 AM',about:'Hot Andhra breakfast made fresh every morning, with peanut chutney, ginger chutney and sambar.',info:[['Timing','6:30 – 10:30 AM'],['Order','Dine-in, parcel or home delivery in Oduru']],
+  items:[['Idli (3)','ఇడ్లీ',30],['Plain Dosa','దోశ',35],['Onion Dosa','ఉల్లి దోశ',45],['Pesarattu Upma','పెసరట్టు ఉప్మా',55],['Upma','ఉప్మా',30],['Puri (3) with curry','పూరీ',45],['Medu Vada (2)','వడ',30],['Pongal','పొంగల్',40]]},
+ {id:'meals',en:'Meals',te:'భోజనం',when:'12:30 – 3 PM · 7 – 9:30 PM',about:'Full Andhra meals for lunch and dinner on a banana leaf: rice, pappu, curry, sambar, rasam, curd, pickle and appadam.',info:[['Lunch','12:30 – 3:00 PM'],['Dinner','7:00 – 9:30 PM'],['Bulk','Functions and church events on order']],
+  items:[['Andhra Veg Meals','వెజ్ భోజనం',90],['Egg Curry Meals','గుడ్డు కూర భోజనం',110],['Chicken Curry Meals','చికెన్ కూర భోజనం',150],['Fish Curry Meals (Godavari)','చేపల కూర భోజనం',160],['Chicken Biryani (Sunday)','చికెన్ బిర్యానీ',170],['Curd Rice','పెరుగన్నం',50]]},
+ {id:'juices',en:'Juices',te:'జ్యూస్',when:'10 AM – 9 PM',about:'Fresh juices pressed to order with clean filtered water and ice. No artificial colour.',info:[['Timing','10:00 AM – 9:00 PM'],['Sizes','Glass 250 ml · Bottle 500 ml']],
+  items:[['Sugarcane Juice','చెరకు రసం',25],['Mosambi Juice','బత్తాయి రసం',40],['Watermelon Juice','పుచ్చకాయ రసం',35],['Pineapple Juice','అనాస రసం',45],['Lemon Soda','నిమ్మ సోడా',25],['Buttermilk','మజ్జిగ',15]]},
+ {id:'fruits',en:'Fruits',te:'పండ్లు',when:'7 AM – 9 PM',about:'Seasonal fruits from Godavari farms, sold whole or cut fresh in a bowl.',info:[['Timing','7:00 AM – 9:00 PM'],['Delivery','Free above ₹300 in Oduru']],
+  items:[['Bananas (dozen)','అరటి పండ్లు',50],['Papaya (1 kg)','బొప్పాయి',40],['Guava (1 kg)','జామ',60],['Sapota (1 kg)','సపోటా',70],['Mango, seasonal (1 kg)','మామిడి',90],['Cut Fruit Bowl','ఫ్రూట్ బౌల్',60]]},
+ {id:'travels',en:'Travels',te:'ట్రావెల్స్',when:'24 hours on booking',about:'Clean cars with careful drivers for local trips, station and airport drops, and church and family events.',info:[['Booking','Call or WhatsApp, 24 hours'],['Vehicles','Swift Dzire (4) · Innova (7) · Tempo Traveller (12)']],
+  items:[['Local trip, up to 10 km','లోకల్',250],['Bhimavaram drop','భీమవరం',700],['Tanuku railway station','తణుకు స్టేషన్',600],['Rajahmundry airport','రాజమండ్రి ఎయిర్‌పోర్ట్',2200],['Car per km (outstation)','కి.మీ.కు',14],['Tempo Traveller per day','రోజుకు',4500]]},
+ {id:'mart',en:'Mart',te:'కిరాణా',when:'7 AM – 9:30 PM',about:'Daily groceries at fair prices: rice, dal, oil, milk and eggs. Order on WhatsApp and pick up or get it delivered.',info:[['Timing','7:00 AM – 9:30 PM'],['Delivery','Same day in Oduru']],
+  items:[['Sona Masoori Rice (5 kg)','బియ్యం',300],['Toor Dal (1 kg)','కందిపప్పు',160],['Groundnut Oil (1 L)','వేరుశనగ నూనె',190],['Milk (500 ml)','పాలు',30],['Eggs (dozen)','గుడ్లు',84],['Jaggery (1 kg)','బెల్లం',70]]}
+];
+// orders per week (sample until real orders come in) – services and items are always shown most-ordered first
+const ORD={tiffins:[420,260,90,310,150,180,200,70],meals:[380,120,300,210,240,60],juices:[150,190,120,60,170,220],fruits:[140,60,50,40,110,90],travels:[45,25,30,18,8,5],mart:[30,22,18,40,35,10]};
+S.forEach(s=>{s.items=s.items.map((it,i)=>[...it,ORD[s.id][i]||0,i]).sort((a,b)=>b[3]-a[3]);s.total=s.items.reduce((a,it)=>a+it[3],0)});
+S.sort((a,b)=>b.total-a.total);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view=document.getElementById('view');
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('mh_cart')||'{}')}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('mh_cart',JSON.stringify(cart))}catch(e){}};
+function home(){
+  view.innerHTML=`<div class="sec-head" id="services"><div><h2>Our services</h2><p class="te" style="margin:4px 0 0">మా సేవలు</p></div><p>Tap a service · <span class="te" style="font-size:16px;color:inherit">సేవను ఎంచుకోండి</span></p></div>
+  <div class="grid">${S.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when}</span></span></button>`).join('')}</div>
+  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Orphanage Home</h3><span class="te">అనాథ పిల్లల గృహం</span><span class="when">Mary House of Compassion Trust · every order supports our children</span></span><span class="go">Visit →</span></button>`;
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+  window.scrollTo({top:0});
+}
+function detail(s){
+  view.innerHTML=`<button class="back" id="back">← All services</button>
+  <div class="detail"><div class="dcard">${ICON[s.id]}<h2>${s.en}</h2><div class="te">${s.te}</div><p>${s.about}</p>
+  <dl>${s.info.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <button class="btn solid" id="dOrder">${s.id==='travels'?'Book a ride':'Order now'}</button></div>
+  <div><div class="sec-head"><div><h2>${s.id==='travels'?'Trips & fares':'Menu & prices'}</h2></div></div>
+  <ul class="items">${s.items.map(([n,t,p,c,i],r)=>{const k=s.id+i;return `<li><span><b>${n}</b>${r<2?'<span class="tag">Popular · ఎక్కువ ఆర్డర్</span>':''}<span class="te">${t}</span></span><span class="price">₹${p}</span><button class="add ${cart[k]?'on':''}" data-k="${k}">${cart[k]?'Added':'Add'}</button></li>`}).join('')}</ul>
+  <p class="note">Prices and timings are sample figures for this preview; change them before opening.</p></div></div>`;
+  document.getElementById('back').onclick=()=>{location.hash=''};
+  document.getElementById('dOrder').onclick=()=>document.querySelector('.items').scrollIntoView({behavior:'smooth'});
+  view.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(cart[k])delete cart[k];else cart[k]=1;b.classList.toggle('on',!!cart[k]);b.textContent=cart[k]?'Added':'Add';save();bar()});
+  window.scrollTo({top:0});
+}
+function price(k){let r={};for(const s of S)s.items.forEach(it=>{if(s.id+it[4]===k)r={n:it[0],p:it[2]}});return r}
+function bar(){const ks=Object.keys(cart);const el=document.getElementById('cartbar');el.hidden=!ks.length;if(!ks.length)return;const tot=ks.reduce((a,k)=>a+(price(k).p||0),0);document.getElementById('cartTxt').textContent=`${ks.length} item${ks.length>1?'s':''} · ₹${tot}`}
+document.getElementById('orderBtn').onclick=()=>{const t=document.getElementById('cartTxt');t.textContent='WhatsApp ordering connects when the site goes live. Please call +91 90000 00000.'};
+// ---------- Orphanage Home: text is read live from the church website, so updates there show here ----------
+const HEART='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2c14e"/><path d="M32 50s-15-9-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19z" fill="#0f2f6b"/></svg>';
+const ORPH='https://holyspiritprayerhouse.com/orphanage.html';
+const SKIP=/meet our children/i;   // never copy children's names or photos to this site
+const FALLBACK={count:'15',secs:[
+ ['A Home for Children Who Need One','ఇల్లు అవసరమైన పిల్లలకు ఒక ఇల్లు',['Mary House of Compassion Trust gives children in need a safe home, food, schooling and care in Oduru.']],
+ ['From One Christmas Meal to a Home','ఒక క్రిస్మస్ భోజనం నుండి ఒక ఇల్లు వరకు',['At Christmas 2024, Bishop P. Moses held a programme for children from a poor area and gave them a Christmas meal. Watching them eat, he felt a burden: this joy shouldn\'t last only one day. These children needed it all year.']],
+ ['Be a Light in a Child\'s Life','పిల్లవాడి జీవితంలో వెలుతురు అవ్వండి',['Sponsor a child, give towards food and school, or simply order from Mary House Kitchen, Mart and Travels.']]]};
+const clean=t=>(t||'').replace(/\s+/g,' ').trim();
+async function loadOrph(){
+  const url=/holyspiritprayerhouse\.com$/.test(location.hostname)?'/orphanage.html':ORPH;
+  const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw 0;
+  const d=new DOMParser().parseFromString(await r.text(),'text/html');
+  const count=clean((d.querySelector('#meet-children .section-eyebrow .english-text')||{}).textContent).replace(/\D+/g,'')||FALLBACK.count;
+  const secs=[];
+  d.querySelectorAll('h2').forEach(h=>{
+    const en=clean((h.querySelector('.english-text')||h).textContent),te=clean((h.querySelector('.telugu-text')||{}).textContent);
+    if(!en||SKIP.test(en))return;
+    const box=h.closest('section')||h.parentElement;
+    const ps=[...box.querySelectorAll('p')].filter(p=>!p.closest('a,.child-card,[class*=orphan],[class*=child]')).map(p=>clean(p.textContent)).filter(t=>t.length>30).slice(0,3);
+    if(ps.length)secs.push([en.replace(te,'').trim()||en,te,ps]);
+  });
+  if(!secs.length)throw 0;
+  return {count,secs,live:true};
+}
+function orphan(){
+  // On the live site (same domain) show the real orphanage page itself, full and always current
+  const same=/holyspiritprayerhouse\.com$/.test(location.hostname);
+  if(same||/github\.io$/.test(location.hostname)){
+    view.innerHTML=`<button class="back" id="back">← All services</button><iframe id="orf" src="${same?'/orphanage.html':ORPH}" title="Mary House of Compassion Trust" style="width:100%;border:0;border-radius:18px;height:85vh;display:block;background:#fff"></iframe>`;
+    document.getElementById('back').onclick=()=>{location.hash=''};
+    const f=document.getElementById('orf');
+    f.onload=()=>{try{const d=f.contentDocument;
+      const st=d.createElement('style');st.textContent='#site-header,#site-footer,header.site-header,footer.site-footer{display:none!important}body{padding-top:0!important}';d.head.appendChild(st);
+      d.querySelectorAll('a[href]').forEach(a=>{if(!/orphan-\d+\.html|^#/.test(a.getAttribute('href')))a.target='_top'});
+      const fit=()=>{f.style.height=d.documentElement.scrollHeight+'px'};fit();new ResizeObserver(fit).observe(d.body);
+    }catch(e){}};
+    window.scrollTo({top:0});return;
+  }
+  const paint=(o)=>{
+    view.innerHTML=`<button class="back" id="back">← All services</button>
+    <div class="detail"><div class="dcard">${HEART.replace('<svg','<svg style="width:96px;height:96px"')}<h2>Orphanage Home</h2><div class="te">అనాథ పిల్లల గృహం</div>
+    <p>Mary House of Compassion Trust, Oduru. The profit from Kitchen, Mart and Travels goes to these children.</p>
+    <div class="big">${esc(o.count)}</div><p style="margin-top:2px">children in our home · మా గృహంలో పిల్లలు</p>
+    <div class="row"><a class="btn solid" href="${ORPH}" style="text-decoration:none">Visit the home page</a><a class="btn" href="https://holyspiritprayerhouse.com/donate.html" style="text-decoration:none;color:#fff">Sponsor a child</a></div></div>
+    <div class="ob" id="ob"></div></div>
+    <p class="live">Preview: saved summary. On the live site (holyspiritprayerhouse.com/maryhouse) this section shows the full orphanage page itself, always the latest version.</p>`;
+    const ob=document.getElementById('ob');
+    o.secs.forEach(([en,te,ps])=>{const s=document.createElement('section');const h=document.createElement('h3');h.textContent=en;if(te){const t=document.createElement('span');t.className='te';t.textContent=te;h.appendChild(t)}s.appendChild(h);
+      ps.forEach(x=>{const p=document.createElement('p');p.textContent=x;if(/[ఀ-౿]/.test(x))p.className='te';s.appendChild(p)});ob.appendChild(s)});
+    document.getElementById('back').onclick=()=>{location.hash=''};
+  };
+  paint({...FALLBACK,live:false});window.scrollTo({top:0});
+  loadOrph().then(o=>{if(location.hash==='#orphanage')paint(o)}).catch(()=>{});
+}
+function route(){const h=location.hash.slice(1);if(h==='orphanage')return orphan();const s=S.find(x=>x.id===h);s?detail(s):home()}
+addEventListener('hashchange',route);route();bar();
+// login / sign up (preview only: nothing is sent or stored)
+const modal=document.getElementById('modal');let mode='login';
+function openM(m){mode=m;modal.hidden=false;document.getElementById('msg').innerHTML='';setM();document.getElementById(m==='login'?'fPhone':'fName').focus()}
+function setM(){const L=mode==='login';document.getElementById('tLogin').className=L?'on':'';document.getElementById('tSignup').className=L?'':'on';document.getElementById('mTitle').textContent=L?'Welcome back':'Create your account';document.getElementById('nameRow').hidden=L;document.getElementById('villRow').hidden=L;document.getElementById('goBtn').textContent=L?'Send OTP':'Sign up'}
+document.getElementById('loginBtn').onclick=()=>openM('login');
+document.getElementById('signupBtn').onclick=()=>openM('signup');
+document.getElementById('tLogin').onclick=()=>{mode='login';setM()};
+document.getElementById('tSignup').onclick=()=>{mode='signup';setM()};
+document.getElementById('closeBtn').onclick=()=>{modal.hidden=true};
+modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
+document.getElementById('authForm').onsubmit=e=>{e.preventDefault();const ph=document.getElementById('fPhone').value.replace(/\D/g,'');const m=document.getElementById('msg');
+  if(ph.length!==10){m.innerHTML='<div class="ok" style="background:#fdecea;color:#8a1c12">Please enter a 10-digit mobile number.</div>';return}
+  if(mode==='signup'&&!document.getElementById('fName').value.trim()){m.innerHTML='<div class="ok" style="background:#fdecea;color:#8a1c12">Please enter your name.</div>';return}
+  m.innerHTML=`<div class="ok">Preview only: ${mode==='login'?'OTP login':'sign up'} will work for ${esc(ph.slice(0,2))}••••••${esc(ph.slice(-2))} when the site goes live. Nothing was saved.</div>`};
+}
+</script>
+
+</body>
+</html>
