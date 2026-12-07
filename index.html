@@ -150,10 +150,24 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.dcard{position:static}.deliver{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.deliver .d1{grid-column:1/-1}}
 @media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}.hphone{display:none}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.deliver{grid-template-columns:minmax(0,1fr)}footer{grid-template-columns:minmax(0,1fr)}.btn{padding:8px 13px}.home-tile{grid-template-columns:56px minmax(0,1fr)}.home-tile .go{grid-column:2;text-align:left}.brand{font-size:.95rem}.items li{grid-template-columns:minmax(0,1fr) auto}.items .add,.items .na{grid-column:1/-1;justify-self:start;text-align:left}.area{grid-template-columns:minmax(0,1fr)}}
+/* centred like holyspiritprayerhouse.com */
+.sec-head{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.notice,.promise,.fcard,footer,.dcard,.spec{text-align:center}
+.promise{grid-template-columns:minmax(0,1fr);justify-items:center}
+.deliver>div{text-align:center}.deliver .d1{grid-template-columns:minmax(0,1fr);justify-items:center}
+.specs{justify-content:safe center}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 18px 22px}
+.tile .badge{top:10px;right:10px}
+.home-tile{display:flex;flex-direction:column;align-items:center}.home-tile .go{text-align:center}
+.dcard dl{grid-template-columns:minmax(0,1fr);justify-items:center}.dcard dd span{display:block}
+.dcard .btn{margin-inline:auto}
+.sub{justify-content:center}
+.note{text-align:center}
+.panel h3{text-align:center}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 </style>
 
-<div class="strip pad"><span>🚚 Free home delivery in Oduru · <b>ఓడూరులో ఉచిత హోమ్ డెలివరీ</b></span><span>Open daily 6:30 AM – 9:30 PM · <b>ప్రతిరోజు ఉదయం 6:30 – రాత్రి 9:30</b></span></div>
+<div class="strip pad"><span>🚚 Free home delivery in Oduru · <b>ఓడూరులో ఉచిత హోమ్ డెలివరీ</b></span><span>Open daily, 6:30 AM – 9:30 PM · <b>ప్రతిరోజు ఉదయం 6:30 – రాత్రి 9:30</b></span></div>
 <header class="pad">
   <a class="brand" href="#" aria-label="Mary House Supermarket and Services – home">
     <svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f2c14e"/><path d="M20 30s-9-5.5-9-11.5A4.8 4.8 0 0 1 20 16a4.8 4.8 0 0 1 9 2.5C29 24.5 20 30 20 30z" fill="#0f2f6b"/></svg>
@@ -207,7 +221,7 @@ Fruits & Vegetables,Vegetables,కూరగాయలు,Tomato,టమాటా,4
 Fruits & Vegetables,Vegetables,కూరగాయలు,Onion,ఉల్లిపాయలు,50,kg,Yes,170,No,
 Fruits & Vegetables,Vegetables,కూరగాయలు,Potato,బంగాళాదుంప,40,kg,Yes,120,No,
 Fruits & Vegetables,Vegetables,కూరగాయలు,Brinjal,వంకాయ,50,kg,Yes,80,No,
-Fruits & Vegetables,Vegetables,కూరగాయలు,Lady's finger,బెండకాయ,60,kg,Yes,70,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Okra (lady's finger),బెండకాయ,60,kg,Yes,70,No,
 Fruits & Vegetables,Vegetables,కూరగాయలు,Green chilli,పచ్చిమిర్చి,80,kg,Yes,60,No,
 Fruits & Vegetables,Fruits,పండ్లు,Bananas (dozen),అరటి పండ్లు (డజను),50,dozen,Yes,140,No,
 Fruits & Vegetables,Fruits,పండ్లు,Mango (seasonal),మామిడి (సీజన్),90,kg,No,110,No,
@@ -250,23 +264,23 @@ const G={
 };
 const UNIT={plate:['plate','ప్లేట్'],meal:['meal','భోజనం'],glass:['glass','గ్లాసు'],kg:['kg','కిలో'],dozen:['dozen','డజను'],bowl:['bowl','బౌల్'],pack:['pack','ప్యాక్'],trip:['trip','ట్రిప్']};
 const META={
- 'tiffins':{id:'tiffins',en:'Tiffins',te:'టిఫిన్స్',when:['6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],groups:['chutney','tiffinx'],
+ 'tiffins':{id:'tiffins',en:'Tiffins (Breakfast)',te:'టిఫిన్స్ (అల్పాహారం)',when:['6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],groups:['chutney','tiffinx'],
   about:['Hot Andhra breakfast made fresh every morning, served with chutney and sambar.','ప్రతి ఉదయం తాజాగా చేసిన వేడి వేడి ఆంధ్ర అల్పాహారం, చట్నీ మరియు సాంబార్‌తో.'],
-  info:[['Timing','సమయం','6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],['Order','ఆర్డర్','Dine-in, parcel or home delivery','హోటల్‌లో, పార్సెల్ లేదా ఇంటికి డెలివరీ']]},
- 'meals':{id:'meals',en:'Meals',te:'భోజనం',when:['Lunch 12:30 – 3 PM · Dinner 7 – 9:30 PM','మధ్యాహ్నం 12:30 – 3 · రాత్రి 7 – 9:30'],groups:['curry','mealx'],
+  info:[['Timing','సమయం','6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],['Order','ఆర్డర్','Dine in, take away or home delivery','ఇక్కడే తినవచ్చు, పార్సెల్ లేదా హోమ్ డెలివరీ']]},
+ 'meals':{id:'meals',en:'Meals (Lunch & Dinner)',te:'భోజనం (మధ్యాహ్నం & రాత్రి)',when:['Lunch 12:30 – 3 PM · Dinner 7 – 9:30 PM','మధ్యాహ్నం 12:30 – 3 · రాత్రి 7 – 9:30'],groups:['curry','mealx'],
   about:['Full Andhra meals for lunch and dinner on a banana leaf: rice, curry, pappu or sambar, rasam, curd, pickle and appadam.','అరటి ఆకులో పూర్తి ఆంధ్ర భోజనం: అన్నం, కూర, పప్పు లేదా సాంబార్, రసం, పెరుగు, పచ్చడి, అప్పడం.'],
   info:[['Lunch','మధ్యాహ్నం','12:30 – 3:00 PM','మధ్యాహ్నం 12:30 – 3:00'],['Dinner','రాత్రి','7:00 – 9:30 PM','రాత్రి 7:00 – 9:30'],['Bulk orders','బల్క్ ఆర్డర్లు','Functions and church events','శుభకార్యాలు, చర్చి కార్యక్రమాలు']]},
  'juices':{id:'juices',en:'Juices',te:'జ్యూస్‌లు',when:['10 AM – 9 PM','ఉదయం 10 – రాత్రి 9'],groups:['size','sugar','ice'],
-  about:['Fresh juices made to order with filtered water. No artificial colour.','ఫిల్టర్ నీటితో అప్పటికప్పుడు చేసే తాజా జ్యూస్‌లు. కృత్రిమ రంగులు లేవు.'],
+  about:['Fresh juices made to order with filtered water and no artificial colours.','ఫిల్టర్ నీటితో అప్పటికప్పుడు తయారుచేసే తాజా జ్యూస్‌లు, కృత్రిమ రంగులు లేకుండా.'],
   info:[['Timing','సమయం','10:00 AM – 9:00 PM','ఉదయం 10 – రాత్రి 9'],['Sizes','పరిమాణాలు','Glass 250 ml · Bottle 500 ml','గ్లాసు 250 మి.లీ. · బాటిల్ 500 మి.లీ.']]},
  'fruits & vegetables':{id:'fruits',en:'Fruits & Vegetables',te:'పండ్లు & కూరగాయలు',when:['7 AM – 9 PM','ఉదయం 7 – రాత్రి 9'],groups:[],
   about:['Fresh fruits and vegetables from Godavari farms. Choose ¼ kg, ½ kg, 1 kg or 2 kg.','గోదావరి పొలాల నుండి తాజా పండ్లు, కూరగాయలు. పావు కిలో, అర కిలో, 1 కిలో లేదా 2 కిలోలు ఎంచుకోండి.'],
-  info:[['Timing','సమయం','7:00 AM – 9:00 PM','ఉదయం 7 – రాత్రి 9'],['Prices','ధరలు','Per kg; we calculate your weight','కిలో ధర; మీ బరువుకు లెక్కిస్తాము']]},
+  info:[['Timing','సమయం','7:00 AM – 9:00 PM','ఉదయం 7 – రాత్రి 9'],['Prices','ధరలు','Priced per kg, charged for the weight you choose','కిలో ధర; మీరు ఎంచుకున్న బరువుకు మాత్రమే ఛార్జీ']]},
  'travels':{id:'travels',en:'Travels',te:'ట్రావెల్స్',when:['24 hours on booking','బుకింగ్‌పై 24 గంటలు'],groups:['vehicle'],
   about:['Clean cars with careful drivers for local trips, station and airport drops, and family and church events.','లోకల్ ప్రయాణాలు, స్టేషన్ & ఎయిర్‌పోర్ట్ డ్రాప్, కుటుంబ మరియు చర్చి కార్యక్రమాలకు శుభ్రమైన కార్లు, జాగ్రత్తగల డ్రైవర్లు.'],
   info:[['Booking','బుకింగ్','Call or WhatsApp, 24 hours','కాల్ లేదా వాట్సాప్, 24 గంటలు'],['Vehicles','వాహనాలు','Dzire (4) · Innova (7) · Tempo (12)','డిజైర్ (4) · ఇన్నోవా (7) · టెంపో (12)']]},
- 'mart':{id:'mart',en:'Mart',te:'కిరాణా',when:['7 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],groups:[],
-  about:['Daily groceries at fair prices, delivered to your home the same day.','న్యాయమైన ధరలకు రోజువారీ కిరాణా సరుకులు, అదే రోజు ఇంటికి డెలివరీ.'],
+ 'mart':{id:'mart',en:'Mart (Groceries)',te:'కిరాణా సరుకులు',when:['7 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],groups:[],
+  about:['Everyday groceries at fair prices, delivered to your home the same day.','న్యాయమైన ధరలకు రోజువారీ కిరాణా సరుకులు, అదే రోజు ఇంటికి డెలివరీ.'],
   info:[['Timing','సమయం','7:00 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],['Delivery','డెలివరీ','Same day','అదే రోజు']]}
 };
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -296,19 +310,19 @@ const perUnit=(it,sel)=>{let add=0,mul=1;Object.entries(sel).forEach(([k,js])=>j
 function home(){
   const specials=S.flatMap(s=>s.items.filter(it=>it.sp&&it.av).map(it=>({s,it})));
   view.innerHTML=`${NOTICE.map(([en,te])=>`<div class="notice">${esc(en)}<span class="te">${esc(te)}</span></div>`).join('')}
-  <div class="deliver"><div class="d1">${VAN}<span><h3>Home delivery available</h3><span class="te">ఇంటి వద్దకే డెలివరీ అందుబాటులో ఉంది</span></span></div>
-   <div class="d2"><b>Within Oduru – free · ఓడూరులో – ఉచితం</b><p>We deliver to your door at no extra cost.</p><p class="te">అదనపు ఛార్జీ లేకుండా మీ ఇంటి వద్దకే అందిస్తాము.</p></div>
-   <div class="d3"><b>Outside Oduru · ఓడూరు బయట</b><p>A small charge based on distance, confirmed with you before delivery.</p><p class="te">దూరాన్ని బట్టి చిన్న ఛార్జీ, డెలివరీకి ముందే మీకు తెలియజేస్తాము.</p></div></div>
-  <div class="promise">${HEART}<span><b>All income from Mary House Supermarket &amp; Services goes to the daily needs of the children of Mary House of Compassion Trust. Kindly be a part of it by buying or ordering from us.</b><span class="te">మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్ ద్వారా వచ్చే ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ పిల్లల రోజువారీ అవసరాల కొరకే. దయచేసి మా వద్ద కొనుగోలు చేసి లేదా ఆర్డర్ చేసి ఇందులో భాగస్వాములు అవ్వండి.</span></span></div>
+  <div class="deliver"><div class="d1">${VAN}<span><h3>Home delivery available</h3><span class="te">హోమ్ డెలివరీ అందుబాటులో ఉంది</span></span></div>
+   <div class="d2"><b>Within Oduru: free · ఓడూరులో: ఉచితం</b><p>We deliver to your door at no extra cost.</p><p class="te">అదనపు ఛార్జీ లేకుండా మీ ఇంటి వద్దకే అందిస్తాము.</p></div>
+   <div class="d3"><b>Outside Oduru · ఓడూరు వెలుపల</b><p>A small delivery charge based on distance. We will confirm it with you before delivery.</p><p class="te">దూరాన్ని బట్టి చిన్న డెలివరీ ఛార్జీ ఉంటుంది. డెలివరీకి ముందే మీకు తెలియజేస్తాము.</p></div></div>
+  <div class="promise">${HEART}<span><b>Everything earned here goes towards the daily needs of the children at Mary House of Compassion Trust. Thank you for shopping with us and being part of their care.</b><span class="te">ఇక్కడ వచ్చే ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ పిల్లల రోజువారీ అవసరాలకే ఉపయోగించబడుతుంది. మా వద్ద కొనుగోలు చేసి వారి సంరక్షణలో భాగమైనందుకు ధన్యవాదాలు.</span></span></div>
   ${specials.length?`<div class="sec-head"><div><h2>Today's specials</h2><p class="te">ఈరోజు ప్రత్యేకం</p></div></div>
   <div class="specs">${specials.map(({s,it})=>`<button class="spec" data-s="${s.id}" data-i="${it.i}"><b>${esc(it.en)}</b><span class="te">${esc(it.te)}</span><small>${rs(it.p)} · ${s.en} · ${s.te}</small></button>`).join('')}</div>`:''}
-  <div class="sec-head" id="services"><div><h2>Our services</h2><p class="te">మా సేవలు</p></div><p>Please choose a service · <span class="te">దయచేసి సేవను ఎంచుకోండి</span></p></div>
+  <div class="sec-head" id="services"><div><h2>Our services</h2><p class="te">మా సేవలు</p></div><p>Choose a service to see the menu and order · <span class="te">మెనూ చూసి ఆర్డర్ చేయడానికి ఒక సేవను ఎంచుకోండి</span></p></div>
   <div class="grid">${S.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when[0]}<br><span class="te" style="font-size:.82rem;font-weight:600;display:inline">${s.when[1]}</span></span></span></button>`).join('')}</div>
-  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Orphanage Home · Mary House of Compassion Trust</h3><span class="te">అనాథ పిల్లల గృహం · మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><span class="when">Every order supports our children · <span class="te" style="display:inline;font-size:.82rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లలకు సహాయం</span></span></span><span class="go">Visit →<br><span class="te" style="font-size:.85rem">చూడండి →</span></span></button>
+  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Our Children's Home · Mary House of Compassion Trust</h3><span class="te">మా పిల్లల గృహం · మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><span class="when">Every order helps care for our children · <span class="te" style="display:inline;font-size:.82rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లల సంరక్షణకు తోడ్పడుతుంది</span></span></span><span class="go">Visit the home →<br><span class="te" style="font-size:.85rem">గృహాన్ని చూడండి →</span></span></button>
   <section class="founders"><div class="sec-head"><div><h2>Founders</h2><p class="te">స్థాపకులు</p></div></div>
   <div class="fgrid">
    <div class="fcard"><span class="role">FOUNDER · స్థాపకులు</span><h3>Bishop P. Moses</h3><span class="te">బిషప్ పి. మోషే</span><p>Founder &amp; Senior Bishop, Holy Spirit Prayer House (IPC), Oduru. Founder and Director of Mary House of Compassion Trust.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC), ఓడూరు స్థాపకులు &amp; సీనియర్ బిషప్. మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ స్థాపకులు మరియు డైరెక్టర్.</p></div>
-   <div class="fcard"><span class="role">CO-FOUNDER · సహ స్థాపకులు</span><h3>Bro. Billygraham Moses</h3><span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><p>Co-Founder &amp; Minister, Holy Spirit Prayer House (IPC). For orders, delivery and bookings, kindly call or WhatsApp <a href="tel:+919866378567">+91 98663 78567</a>.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC) సహ స్థాపకులు &amp; సేవకులు. ఆర్డర్లు, డెలివరీ, బుకింగ్ కొరకు దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.</p></div>
+   <div class="fcard"><span class="role">CO-FOUNDER · సహ స్థాపకులు</span><h3>Bro. Billygraham Moses</h3><span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><p>Co-Founder &amp; Minister, Holy Spirit Prayer House (IPC). For orders, deliveries and bookings, please call or WhatsApp <a href="tel:+919866378567">+91 98663 78567</a>.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC) సహ స్థాపకులు &amp; పరిచారకులు. ఆర్డర్లు, డెలివరీ, బుకింగ్‌ల కొరకు దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.</p></div>
   </div></section>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
   view.querySelectorAll('.spec').forEach(b=>b.onclick=()=>{const s=S.find(x=>x.id===b.dataset.s);custom(s,s.items.find(x=>x.i==b.dataset.i))});
@@ -323,7 +337,7 @@ function detail(s){
   <dl>${s.info.map(([k,kt,v,vt])=>`<dt>${k}<br><span class="te" style="font-size:.8rem">${kt}</span></dt><dd>${v}<span class="te">${vt}</span></dd>`).join('')}</dl>
   <a class="btn solid" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Mary House Supermarket & Services, I would like to '+(tr?'book a ride':'order from '+s.en))}">WhatsApp · వాట్సాప్</a>
   <a class="dphone" href="tel:+919866378567">Call · కాల్: <b>+91 98663 78567</b></a>
-  <div class="dnote">${tr?'Pick-up from your home.':'Free home delivery within Oduru; outside Oduru a small charge by distance.'}<span class="te">${tr?'మీ ఇంటి వద్దనే పికప్.':'ఓడూరులో ఉచిత హోమ్ డెలివరీ; బయట దూరాన్ని బట్టి చిన్న ఛార్జీ.'}</span></div></div>
+  <div class="dnote">${tr?'We pick you up from your home.':'Free home delivery within Oduru. Outside Oduru, a small charge based on distance.'}<span class="te">${tr?'మీ ఇంటి వద్ద నుండే పికప్ చేస్తాము.':'ఓడూరులో ఉచిత హోమ్ డెలివరీ. ఓడూరు వెలుపల దూరాన్ని బట్టి చిన్న ఛార్జీ.'}</span></div></div>
   <div><div class="sec-head"><div><h2>${tr?'Trips &amp; fares':'Menu &amp; prices'}</h2><p class="te">${tr?'ప్రయాణాలు &amp; ఛార్జీలు':'మెనూ &amp; ధరలు'}</p></div><p>Most ordered first · <span class="te">ఎక్కువ ఆర్డర్లు ముందుగా</span></p></div>
   ${groups.map(g=>`${g.k?`<div class="sub">${esc(g.k)}<span>${esc(g.te)}</span></div>`:''}<ul class="items">${g.list.map(it=>row(s,it,r++)).join('')}</ul>`).join('')}
   <p class="note">Menu, prices and availability are updated daily. · మెనూ, ధరలు, లభ్యత ప్రతిరోజు నవీకరించబడతాయి.</p></div></div>`;
@@ -346,7 +360,7 @@ function custom(s,it){
     document.getElementById('cx').onclick=close;
     document.getElementById('ok').onclick=()=>{const opt=it.g.map(k=>sel[k].map(j=>G[k].c[j][0]).join(' + ')).filter(Boolean),optTe=it.g.map(k=>sel[k].map(j=>G[k].c[j][1]).join(' + ')).filter(Boolean);
       cart.push({en:it.en,te:it.te,opt,optTe,q,each:Math.round(each),svc:s.id});save();bar();
-      panel.innerHTML=`<h3>Thank you! Added to your order<span class="te">ధన్యవాదాలు! మీ ఆర్డర్‌కు జోడించబడింది</span></h3><p>${q} × ${esc(it.en)}${opt.length?' – '+esc(opt.join(', ')):''}</p><div class="sumrow"><button class="btn line" id="more">Add more · ఇంకా జోడించు</button><button class="btn solid" id="see">View order · ఆర్డర్ చూడండి</button></div>`;
+      panel.innerHTML=`<h3>Added to your order. Thank you!<span class="te">మీ ఆర్డర్‌కు జోడించబడింది. ధన్యవాదాలు!</span></h3><p>${q} × ${esc(it.en)}${opt.length?' – '+esc(opt.join(', ')):''}</p><div class="sumrow"><button class="btn line" id="more">Add more · ఇంకా జోడించు</button><button class="btn solid" id="see">View order · ఆర్డర్ చూడండి</button></div>`;
       document.getElementById('more').onclick=close;document.getElementById('see').onclick=showCart};
   };
   sheet.hidden=false;draw();
@@ -356,7 +370,7 @@ sheet.onclick=e=>{if(e.target===sheet)close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const total=()=>cart.reduce((a,l)=>a+l.each*l.q,0);
 function bar(){const el=document.getElementById('cartbar');el.hidden=!cart.length;document.body.classList.toggle('has-cart',!!cart.length);if(!cart.length)return;const n=cart.reduce((a,l)=>a+l.q,0);
-  document.getElementById('cartTxt').innerHTML=`${n} item${n>1?'s':''} · ${rs(total())}<small>Thank you for helping our children · ధన్యవాదాలు</small>`}
+  document.getElementById('cartTxt').innerHTML=`${n} item${n>1?'s':''} · ${rs(total())}<small>Thank you for supporting our children · మా పిల్లలకు తోడ్పడినందుకు ధన్యవాదాలు</small>`}
 function showCart(){
   sheet.hidden=false;let area='in';
   const onlyTravel=cart.every(l=>l.svc==='travels');
@@ -365,15 +379,15 @@ function showCart(){
   <ul class="lines">${cart.map((l,i)=>`<li><span><b>${l.q} × ${esc(l.en)}</b> <span class="te">${esc(l.te)}</span>${l.opt.length?`<small>${esc(l.opt.join(' · '))}</small><small class="te">${esc(l.optTe.join(' · '))}</small>`:''}<button class="rm" data-i="${i}">Remove · తొలగించు</button></span><span class="price">${rs(l.each*l.q)}</span></li>`).join('')}</ul>
   <form id="of"><label for="oName">Your name · <span class="te">మీ పేరు</span></label><input id="oName" autocomplete="name">
   <label>${onlyTravel?'Pick-up area · <span class="te">పికప్ ప్రాంతం</span>':'Delivery area · <span class="te">డెలివరీ ప్రాంతం</span>'}</label>
-  <div class="area"><button type="button" class="opt ${area==='in'?'on':''}" data-a="in">Within Oduru${onlyTravel?'':' – free'}<span class="te">ఓడూరులో${onlyTravel?'':' – ఉచితం'}</span></button><button type="button" class="opt ${area==='out'?'on':''}" data-a="out">Outside Oduru${onlyTravel?'':' – charge by distance'}<span class="te">ఓడూరు బయట${onlyTravel?'':' – దూరాన్ని బట్టి ఛార్జీ'}</span></button></div>
+  <div class="area"><button type="button" class="opt ${area==='in'?'on':''}" data-a="in">Within Oduru${onlyTravel?'':' – free'}<span class="te">ఓడూరులో${onlyTravel?'':' – ఉచితం'}</span></button><button type="button" class="opt ${area==='out'?'on':''}" data-a="out">Outside Oduru${onlyTravel?'':' – charge by distance'}<span class="te">ఓడూరు వెలుపల${onlyTravel?'':' – దూరాన్ని బట్టి ఛార్జీ'}</span></button></div>
   <label for="oAddr">Address${area==='out'?' and village':''} · <span class="te">చిరునామా${area==='out'?' మరియు గ్రామం':''}</span></label><textarea id="oAddr" rows="2"></textarea>
   <label for="oWhen">Preferred time · <span class="te">కావలసిన సమయం</span> <span>(e.g. today 8 AM · ఉదా. ఈరోజు ఉదయం 8)</span></label><input id="oWhen">
-  ${area==='out'&&!onlyTravel?'<p class="note">We will kindly confirm the delivery charge with you on WhatsApp before delivery. · డెలివరీ ఛార్జీని ముందుగానే వాట్సాప్‌లో తెలియజేస్తాము.</p>':''}
+  ${area==='out'&&!onlyTravel?'<p class="note">We will confirm the delivery charge with you on WhatsApp before delivery. · డెలివరీకి ముందే ఛార్జీని వాట్సాప్‌లో తెలియజేస్తాము.</p>':''}
   <div class="sumrow"><span>Total · మొత్తం<br><span class="tot">${rs(total())}</span>${area==='out'&&!onlyTravel?'<small style="display:block;color:var(--soft)">+ delivery charge · + డెలివరీ ఛార్జీ</small>':''}</span><button class="btn solid" type="submit">Order on WhatsApp · వాట్సాప్‌లో ఆర్డర్</button></div><div id="om"></div></form>`;
   panel.querySelectorAll('.rm').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.i,1);save();bar();cart.length?draw():close()});
   panel.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const n=document.getElementById('oName').value,a=document.getElementById('oAddr').value,w=document.getElementById('oWhen').value;area=b.dataset.a;draw();document.getElementById('oName').value=n;document.getElementById('oAddr').value=a;document.getElementById('oWhen').value=w});
   document.getElementById('of').onsubmit=e=>{e.preventDefault();const n=document.getElementById('oName').value.trim(),a=document.getElementById('oAddr').value.trim(),w=document.getElementById('oWhen').value.trim();
-    if(!n||!a){document.getElementById('om').innerHTML='<div class="msg err">Kindly enter your name and address. · దయచేసి మీ పేరు, చిరునామా ఇవ్వండి.</div>';return}
+    if(!n||!a){document.getElementById('om').innerHTML='<div class="msg err">Please enter your name and address. · దయచేసి మీ పేరు, చిరునామా ఇవ్వండి.</div>';return}
     const msg=`Hello Mary House Supermarket & Services, I would like to order:\n${cart.map(l=>`- ${l.q} × ${l.en}${l.opt.length?' ('+l.opt.join(', ')+')':''} = ₹${l.each*l.q}`).join('\n')}\nTotal: ₹${total()}${area==='out'&&!onlyTravel?' + delivery charge':''}\nName: ${n}\n${area==='in'?'Area: Within Oduru':'Area: Outside Oduru'}\nAddress: ${a}${w?'\nPreferred time: '+w:''}\nThank you.`;
     location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)};
   };draw();
@@ -392,15 +406,15 @@ function orphan(){
     window.scrollTo({top:0});return;
   }
   view.innerHTML=`<button class="back" id="back">← All services · అన్ని సేవలు</button>
-  <div class="detail"><div class="dcard">${HEART.replace('<svg','<svg style="width:84px;height:84px"')}<h2>Orphanage Home</h2><div class="te">అనాథ పిల్లల గృహం</div>
-  <p>Mary House of Compassion Trust, Oduru. All income from Mary House Supermarket &amp; Services goes to these children.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్, ఓడూరు. మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్ ఆదాయం అంతా ఈ పిల్లల కొరకే.</p>
+  <div class="detail"><div class="dcard">${HEART.replace('<svg','<svg style="width:84px;height:84px"')}<h2>Our Children's Home</h2><div class="te">మా పిల్లల గృహం</div>
+  <p>Mary House of Compassion Trust, Oduru. Everything earned at Mary House Supermarket &amp; Services goes towards these children.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్, ఓడూరు. మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్ ఆదాయం అంతా ఈ పిల్లల కొరకే.</p>
   <div class="big">15</div><p style="margin-top:2px">children in our home · <span class="te">మా గృహంలో పిల్లలు</span></p>
   <a class="btn solid" href="${ORPH}" style="margin-top:14px">Visit the home page · పేజీ చూడండి</a></div>
   <div class="ob">
    <section><h3>A Home for Children Who Need One<span class="te">ఇల్లు అవసరమైన పిల్లలకు ఒక ఇల్లు</span></h3><p>Mary House of Compassion Trust gives children in need a safe home, food, schooling and care in Oduru.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ ఓడూరులో అవసరంలో ఉన్న పిల్లలకు సురక్షితమైన ఇల్లు, భోజనం, చదువు, సంరక్షణ ఇస్తుంది.</p></section>
    <section><h3>From One Christmas Meal to a Home<span class="te">ఒక క్రిస్మస్ భోజనం నుండి ఒక ఇల్లు వరకు</span></h3><p>At Christmas 2024, Bishop P. Moses held a programme for children from a poor area and gave them a Christmas meal. Watching them eat, he felt a burden: this joy shouldn't last only one day. These children needed it all year.</p><p class="te">2024 క్రిస్మస్ సమయంలో బిషప్ పి. మోషే గారు ఒక పేద ప్రాంతంలోని పిల్లల కొరకు కార్యక్రమం పెట్టి వారికి క్రిస్మస్ భోజనం పెట్టారు. వారు తింటుంటే చూసి ఆయనకు ఒక భారం కలిగింది: ఈ సంతోషం ఒక్క రోజుకే ఉండకూడదు. ఈ పిల్లలకు సంవత్సరమంతా అది కావాలి.</p></section>
   </div></div>
-  <p class="note">On the live website this section shows the full orphanage page, always the latest. · లైవ్ వెబ్‌సైట్‌లో పూర్తి పేజీ కనిపిస్తుంది.</p>`;
+  <p class="note">On the live website, this section shows the full, up-to-date page for our children's home. · లైవ్ వెబ్‌సైట్‌లో పూర్తి పేజీ కనిపిస్తుంది.</p>`;
   document.getElementById('back').onclick=()=>{location.hash=''};window.scrollTo({top:0});
 }
 function route(){const h=location.hash.slice(1);close();if(h==='orphanage')return orphan();const s=S.find(x=>x.id===h);s?detail(s):home()}
@@ -418,9 +432,9 @@ function auth(mode){
   <div class="sumrow"><button class="btn line" type="button" id="ax">Close · మూసివేయి</button><button class="btn solid" type="submit">${L?'Send OTP · OTP పంపండి':'Sign up · సైన్ అప్'}</button></div><div id="am"></div></form>`;
   document.getElementById('tL').onclick=()=>auth('login');document.getElementById('tS').onclick=()=>auth('signup');document.getElementById('ax').onclick=close;
   document.getElementById('af').onsubmit=e=>{e.preventDefault();const ph=document.getElementById('fPhone').value.replace(/\D/g,''),m=document.getElementById('am');
-    if(ph.length!==10){m.innerHTML='<div class="msg err">Kindly enter a 10-digit mobile number. · దయచేసి 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.</div>';return}
-    if(!L&&!document.getElementById('fName').value.trim()){m.innerHTML='<div class="msg err">Kindly enter your name. · దయచేసి మీ పేరు ఇవ్వండి.</div>';return}
-    m.innerHTML='<div class="msg">Thank you! Accounts open soon. Until then, kindly order on WhatsApp: +91 98663 78567. · ధన్యవాదాలు! ఖాతాలు త్వరలో. అప్పటివరకు దయచేసి వాట్సాప్‌లో ఆర్డర్ చేయండి.</div>'};
+    if(ph.length!==10){m.innerHTML='<div class="msg err">Please enter a 10-digit mobile number. · దయచేసి 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.</div>';return}
+    if(!L&&!document.getElementById('fName').value.trim()){m.innerHTML='<div class="msg err">Please enter your name. · దయచేసి మీ పేరు ఇవ్వండి.</div>';return}
+    m.innerHTML='<div class="msg">Thank you! Online accounts are coming soon. Until then, please order on WhatsApp: +91 98663 78567. · ధన్యవాదాలు! ఆన్‌లైన్ ఖాతాలు త్వరలో అందుబాటులోకి వస్తాయి. అప్పటివరకు దయచేసి వాట్సాప్‌లో ఆర్డర్ చేయండి.</div>'};
 }
 document.getElementById('loginBtn').onclick=()=>auth('login');
 document.getElementById('signupBtn').onclick=()=>auth('signup');
