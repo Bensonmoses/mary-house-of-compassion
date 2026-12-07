@@ -7,22 +7,23 @@
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
-<title>Mary House of Compassion</title>
+<title>Mary House Supermarket & Services</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion/business: a trusted village kitchen, mart and travels whose income feeds a children's home
-   IDEA the printed menu card of a good Andhra family hotel: every line in English and Telugu, clear prices, choices like a waiter would ask
-   PICTURE the six service tiles as illustrated menu headers; inside, a customise sheet like ordering at the counter
-   COLOUR white / night navy ground, sapphire #0f2f6b fields, gold #f2c14e accent, leaf green small
+/* VOICE occasion/business: a trusted village supermarket, kitchen and travels whose income feeds a children's home
+   IDEA the printed menu card of a good Andhra family hotel: every line in English and Telugu, clear prices, choices a waiter would ask
+   PICTURE illustrated service tiles + a bold delivery band; inside, a customise sheet like ordering at the counter
+   COLOUR white / night navy ground, sapphire #0f2f6b fields, gold #f2c14e accent, leaf green for delivery
    TYPE Playfair Display headings + Inter body + Noto Sans Telugu (same as holyspiritprayerhouse.com)
-   LAYOUT laptop: header, promise strip, 3x2 tiles, orphanage tile, founders; phone: one column, sticky order bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081633);--ink:light-dark(#101a33,#eef3ff);--soft:light-dark(#4a5470,#b7c4e3);--sap:#0f2f6b;--sap2:#1d4fa3;--gold:#f2c14e;--gold2:#b98a18;--card:light-dark(#f4f7fc,#0f2350);--line:light-dark(#dde4f1,#24396b);--ok:light-dark(#e7f6ea,#143d22);--okt:light-dark(#1d5e28,#bfe9c8)}
+   LAYOUT laptop: header, notice, delivery band, specials, 3x2 tiles, orphanage, founders; phone: one column, floating order pill */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081633);--ink:light-dark(#101a33,#eef3ff);--soft:light-dark(#4a5470,#b7c4e3);--sap:#0f2f6b;--sap2:#1d4fa3;--gold:#f2c14e;--gold2:#b98a18;--leaf:#1f7a3a;--card:light-dark(#f4f7fc,#0f2350);--line:light-dark(#dde4f1,#24396b);--ok:light-dark(#e7f6ea,#143d22);--okt:light-dark(#1d5e28,#bfe9c8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-size:16px}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Roboto,"Noto Sans Telugu",system-ui,sans-serif;margin:0;overflow-x:clip}
+body.has-cart{padding-bottom:96px}
 .te{font-family:"Noto Sans Telugu",Inter,sans-serif}
 h1,h2,h3,.brand{font-family:"Playfair Display",Georgia,"Noto Sans Telugu",serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -30,35 +31,48 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .strip{background:#0a2252;color:#d6e2ff;font-size:.8rem;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding-block:6px}
 .strip b{color:var(--gold);font-weight:600}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sap);color:#fff;display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.brand{font-size:1.05rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand small{display:block;font:600 .72rem/1.3 "Noto Sans Telugu",Inter,sans-serif;color:var(--gold);margin-top:.1rem}
-.mark{width:40px;height:40px;flex:none}
+.brand{font-size:1.08rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand small{display:block;font:600 .74rem/1.3 "Noto Sans Telugu",Inter,sans-serif;color:var(--gold);margin-top:.1rem}
+.brand em{display:block;font:400 .7rem/1.3 Inter,sans-serif;color:#c9d6f5;font-style:normal}
+.mark{width:42px;height:42px;flex:none}
 .hphone{color:#d6e2ff;text-decoration:none;font-size:.74rem;line-height:1.25;display:flex;flex-direction:column;align-items:flex-end;margin-right:6px}
 .hphone b{color:var(--gold);font-size:.98rem;white-space:nowrap}
 .btn{font:600 .9rem Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:9px 18px;border:2px solid var(--gold);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.ghost{background:transparent;color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.1)}
 .btn.solid{background:var(--gold);color:#101a33}.btn.solid:hover{background:#ffd56b}
 .btn.dark{background:var(--sap);border-color:var(--sap);color:#fff}
-.btn:focus-visible,.tile:focus-visible,.add:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-main{padding-block:28px 48px}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
-.sec-head .te{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:600;margin:2px 0 0}
-.sec-head p{margin:0;color:var(--soft);font-size:1rem}
-.promise{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:linear-gradient(90deg,rgba(242,193,78,.22),rgba(242,193,78,.05));border-left:5px solid var(--gold);border-radius:14px;padding:16px 20px;margin:0 0 22px}
-.promise svg{width:52px;height:52px}
-.promise b{display:block;font:700 1.12rem/1.4 "Playfair Display",Georgia,serif}
-.promise .te{display:block;font-size:1rem;color:var(--soft);margin-top:4px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{background:var(--sap);color:#fff;border-radius:999px;padding:5px 13px;font:600 .84rem Inter,"Noto Sans Telugu",sans-serif}
+.btn.line{background:transparent;color:var(--ink)}
+.btn:focus-visible,.tile:focus-visible,.add:focus-visible,.spec:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{padding-block:24px 48px}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:600}
+.notice .te{display:block;font-weight:600;color:var(--soft)}
+.deliver{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;margin-bottom:22px;border:1px solid var(--line)}
+.deliver>div{padding:18px 20px}
+.deliver .d1{background:var(--leaf);color:#fff;display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center}
+.deliver .d1 svg{width:54px;height:54px}
+.deliver h3{font-size:1.3rem}.deliver .d1 .te{display:block;font-size:1.05rem;font-weight:600;color:#d8f5df}
+.deliver .d2,.deliver .d3{background:var(--card)}
+.deliver b{display:block;font-size:1rem}.deliver .d2 b{color:var(--leaf)}.deliver .d3 b{color:var(--gold2)}
+.deliver p{margin:4px 0 0;font-size:.9rem;color:var(--soft)}.deliver p.te{margin-top:2px}
+.promise{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;background:linear-gradient(90deg,rgba(242,193,78,.22),rgba(242,193,78,.05));border-left:5px solid var(--gold);border-radius:14px;padding:16px 20px;margin:0 0 26px}
+.promise svg{width:48px;height:48px}
+.promise b{display:block;font:700 1.08rem/1.45 "Playfair Display",Georgia,serif}
+.promise .te{display:block;font-size:.98rem;color:var(--soft);margin-top:4px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.sec-head .te{font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:600;margin:2px 0 0}
+.sec-head p{margin:0;color:var(--soft);font-size:.95rem}
+.specs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:28px}
+.spec{flex:0 0 min(250px,78%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:12px 14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.spec b{display:block}.spec .te{display:block;font-size:.9rem;color:var(--soft)}.spec small{display:block;color:var(--gold2);font-weight:700;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--gold2);box-shadow:0 8px 24px rgba(15,47,107,.12)}
 .tile svg{width:64px;height:64px}
 .tile h3{font-size:1.2rem}
-.tile .te{font-size:1.15rem;font-weight:600;display:block;line-height:1.4}
-.tile .when{font-size:.84rem;color:var(--gold2);font-weight:600;margin-top:4px;display:block}
-.badge{position:absolute;top:10px;right:10px;background:var(--gold);color:#101a33;font:700 .7rem Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:3px 9px}
+.tile .te{font-size:1.12rem;font-weight:600;display:block;line-height:1.4}
+.tile .when{font-size:.82rem;color:var(--gold2);font-weight:600;margin-top:4px;display:block}
+.badge{position:absolute;top:10px;right:10px;background:var(--gold);color:#101a33;font:700 .68rem Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:3px 9px}
 .badge.t{background:var(--sap2);color:#fff}
 .home-tile{margin-top:16px;width:100%;background:var(--sap);color:#fff;border-color:var(--gold);grid-template-columns:64px minmax(0,1fr) auto}
 .home-tile .te{color:var(--gold)}.home-tile .when{color:#d6e2ff}
@@ -74,30 +88,34 @@ main{padding-block:28px 48px}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px;align-items:start}
 .dcard{background:var(--sap);color:#fff;border-radius:22px;padding:24px;position:sticky;top:96px}
 .dcard svg{width:84px;height:84px}
-.dcard h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-top:8px}
+.dcard h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-top:8px}
 .dcard .te{color:var(--gold);font-size:1.2rem;font-weight:600}
 .dcard p{color:#d6e2ff;margin:12px 0 0;font-size:.92rem;line-height:1.7}
 .dcard p.te{color:#e8eeff;font-size:.9rem;font-weight:400}
 .dcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:16px 0;font-size:.88rem}
 .dcard dt{color:var(--gold);font-weight:600}.dcard dd{margin:0}.dcard dd span{display:block;color:#c9d6f5}
 .dphone{display:block;margin-top:14px;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}.dphone b{color:var(--gold)}
-.dnote{border-top:1px solid rgba(255,255,255,.2);margin-top:16px;padding-top:12px;font-size:.84rem;color:var(--gold)}
+.dnote{border-top:1px solid rgba(255,255,255,.2);margin-top:16px;padding-top:12px;font-size:.84rem;color:#bff0cc}
 .dnote span{display:block;color:#d6e2ff}
+.sub{font:700 1.05rem "Playfair Display",Georgia,serif;margin:22px 0 4px;display:flex;gap:10px;align-items:baseline}.sub span{font:600 .95rem "Noto Sans Telugu",sans-serif;color:var(--soft)}
 .items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.items li.off{opacity:.55}
 .items b{font-weight:600}.items .te{display:block;font-size:.92rem;color:var(--soft)}
-.items small{display:block;font-size:.78rem;color:var(--gold2);font-weight:600}
+.items small{display:block;font-size:.76rem;color:var(--gold2);font-weight:600}
 .price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-.price span{display:block;font-weight:500;font-size:.75rem;color:var(--soft)}
+.price span{display:block;font-weight:500;font-size:.74rem;color:var(--soft)}
 .add{border:2px solid var(--gold2);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .85rem Inter,"Noto Sans Telugu",sans-serif;cursor:pointer;min-height:42px;white-space:nowrap}
 .add:hover{background:var(--gold);border-color:var(--gold);color:#101a33}
-.tag{display:inline-block;margin-left:8px;background:var(--gold);color:#101a33;font:700 .66rem Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:2px 8px;vertical-align:2px}
+.na{font-size:.74rem;font-weight:700;color:#b3261e;text-align:right;white-space:nowrap}
+.tag{display:inline-block;margin-left:8px;background:var(--gold);color:#101a33;font:700 .64rem Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:2px 8px;vertical-align:2px}
+.tag.sp{background:var(--leaf);color:#fff}
 .note{font-size:.8rem;color:var(--soft);margin-top:14px}
-footer{background:var(--sap);color:#d6e2ff;padding-block:28px calc(28px + 64px);font-size:.88rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+footer{background:var(--sap);color:#d6e2ff;padding-block:28px;font-size:.88rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 footer b{color:#fff;display:block;margin-bottom:4px}footer a{color:var(--gold);text-decoration:none}
 .sheet{position:fixed;inset:0;background:rgba(5,14,36,.6);display:grid;place-items:end center;z-index:40}
 @media(min-width:700px){.sheet{place-items:center}}
-.panel{background:var(--bg);color:var(--ink);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 22px calc(18px + env(safe-area-inset-bottom,0px));border-top:6px solid var(--gold)}
+.panel{background:var(--bg);color:var(--ink);width:min(540px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 22px calc(18px + env(safe-area-inset-bottom,0px));border-top:6px solid var(--gold)}
 @media(min-width:700px){.panel{border-radius:22px}}
 .panel h3{font-size:1.4rem}.panel h3 .te{display:block;font-size:1.05rem;color:var(--soft);font-weight:600}
 .grp{margin-top:16px}.grp>b{display:block;font-size:.9rem}.grp>b span{color:var(--soft);font-weight:500}
@@ -105,7 +123,7 @@ footer b{color:#fff;display:block;margin-bottom:4px}footer a{color:var(--gold);t
 .opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font:500 .86rem Inter,"Noto Sans Telugu",sans-serif;cursor:pointer;text-align:left;min-height:44px}
 .opt span{display:block;font-size:.78rem;color:var(--soft)}
 .opt.on{border-color:var(--gold2);background:rgba(242,193,78,.25);font-weight:700}
-.qty{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qty{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
 .qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);background:transparent;color:var(--ink);font:700 1.3rem Inter,sans-serif;cursor:pointer}
 .qty output{font:700 1.3rem Inter,sans-serif;min-width:2ch;text-align:center}
 .sumrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -117,27 +135,29 @@ footer b{color:#fff;display:block;margin-bottom:4px}footer a{color:var(--gold);t
 label{display:block;font-weight:600;font-size:.86rem;margin:10px 0 4px}label span{color:var(--soft);font-weight:500}
 input,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.area .opt{width:100%}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:999px;padding:4px;margin-bottom:14px}
 .tabs button{border:0;border-radius:999px;padding:10px;font:600 .9rem Inter,"Noto Sans Telugu",sans-serif;background:transparent;color:var(--ink);cursor:pointer}
 .tabs button.on{background:var(--sap);color:#fff}
 .msg{border-radius:12px;padding:12px;margin-top:12px;font-weight:600;font-size:.88rem;background:var(--ok);color:var(--okt)}.msg.err{background:#fdecea;color:#8a1c12}
-.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--gold);color:#101a33;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));font-weight:700;z-index:25}
-.cartbar span small{display:block;font-weight:600;font-size:.78rem}
+.cartbar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 32px));background:var(--gold);color:#101a33;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-weight:700;z-index:25}
+.cartbar span small{display:block;font-weight:600;font-size:.74rem}
 .ob{display:grid;gap:16px}.ob section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .ob h3{font-size:1.18rem}.ob h3 .te{display:block;font-size:1.02rem;color:var(--soft);margin-top:4px}
 .ob p{margin:10px 0 0;font-size:.92rem;line-height:1.75;color:var(--soft)}
 .big{font:700 60px/1 "Playfair Display",Georgia,serif;color:var(--gold);margin-top:12px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.dcard{position:static}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.dcard{position:static}.deliver{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.deliver .d1{grid-column:1/-1}}
 @media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}.hphone{display:none}}
-@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}footer{grid-template-columns:minmax(0,1fr)}.btn{padding:8px 13px}.home-tile{grid-template-columns:56px minmax(0,1fr)}.home-tile .go{grid-column:2;text-align:left}.brand{font-size:.95rem}.items li{grid-template-columns:minmax(0,1fr) auto}.items .add{grid-column:1/-1;justify-self:start}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.deliver{grid-template-columns:minmax(0,1fr)}footer{grid-template-columns:minmax(0,1fr)}.btn{padding:8px 13px}.home-tile{grid-template-columns:56px minmax(0,1fr)}.home-tile .go{grid-column:2;text-align:left}.brand{font-size:.95rem}.items li{grid-template-columns:minmax(0,1fr) auto}.items .add,.items .na{grid-column:1/-1;justify-self:start;text-align:left}.area{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 </style>
 
-<div class="strip pad"><span>🏠 Home delivery · <b>ఇంటి వద్దకే డెలివరీ</b></span><span>Open daily 6:30 AM – 9:30 PM · <b>ప్రతిరోజు ఉదయం 6:30 – రాత్రి 9:30</b></span></div>
+<div class="strip pad"><span>🚚 Free home delivery in Oduru · <b>ఓడూరులో ఉచిత హోమ్ డెలివరీ</b></span><span>Open daily 6:30 AM – 9:30 PM · <b>ప్రతిరోజు ఉదయం 6:30 – రాత్రి 9:30</b></span></div>
 <header class="pad">
-  <a class="brand" href="#" aria-label="Mary House of Compassion – home">
+  <a class="brand" href="#" aria-label="Mary House Supermarket and Services – home">
     <svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f2c14e"/><path d="M20 30s-9-5.5-9-11.5A4.8 4.8 0 0 1 20 16a4.8 4.8 0 0 1 9 2.5C29 24.5 20 30 20 30z" fill="#0f2f6b"/></svg>
-    <span>Mary House of Compassion<small>మేరీ హౌస్ ఆఫ్ కంపాషన్</small></span>
+    <span>Mary House Supermarket &amp; Services<small>మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్</small><em>Supporting Mary House of Compassion Trust</em></span>
   </a>
   <a class="hphone" href="tel:+919866378567">Call / WhatsApp · కాల్ / వాట్సాప్<b>+91 98663 78567</b></a>
   <button class="btn ghost" id="loginBtn">Login · లాగిన్</button>
@@ -147,17 +167,65 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold
 <main class="pad" id="view"></main>
 
 <footer class="pad">
-  <div><b>Mary House of Compassion · మేరీ హౌస్ ఆఫ్ కంపాషన్</b>Kitchen · Mart · Travels<br><span class="te">కిచెన్ · మార్ట్ · ట్రావెల్స్</span><br>Oduru, West Godavari, Andhra Pradesh<br><span class="te">ఓడూరు, పశ్చిమ గోదావరి, ఆంధ్రప్రదేశ్</span></div>
-  <div><b>Orders &amp; enquiries · ఆర్డర్లు &amp; వివరాలు</b>Call / WhatsApp: <a href="tel:+919866378567">+91 98663 78567</a><br>Bro. Billygraham Moses · <span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><br>Open daily 6:30 AM – 9:30 PM<br><span class="te">ప్రతిరోజు ఉదయం 6:30 – రాత్రి 9:30</span></div>
+  <div><b>Mary House Supermarket &amp; Services</b><span class="te">మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్</span><br>Oduru, West Godavari, Andhra Pradesh<br><span class="te">ఓడూరు, పశ్చిమ గోదావరి, ఆంధ్రప్రదేశ్</span></div>
+  <div><b>Orders &amp; enquiries · ఆర్డర్లు &amp; వివరాలు</b>Call / WhatsApp: <a href="tel:+919866378567">+91 98663 78567</a><br>Bro. Billygraham Moses · <span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><br>Free delivery in Oduru · <span class="te">ఓడూరులో ఉచిత డెలివరీ</span></div>
   <div><b>Supporting · సహాయం</b>Mary House of Compassion Trust<br><span class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><br><a href="https://holyspiritprayerhouse.com">holyspiritprayerhouse.com</a></div>
 </footer>
 
-<div class="cartbar pad" id="cartbar" hidden><span id="cartTxt"></span><button class="btn dark" id="viewOrder">View order · ఆర్డర్ చూడండి</button></div>
+<div class="cartbar" id="cartbar" hidden><span id="cartTxt"></span><button class="btn dark" id="viewOrder">View order · ఆర్డర్ చూడండి</button></div>
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 
 <script>
 {
 const PHONE='919866378567';
+// Daily menu: Google Sheet "Mary House Supermarket & Services – Daily Menu". Edit it on the phone; the website reads it on every visit.
+const SHEET_ID='1pjVxcOZnRDnuHbp2gE2S8z4TgOMBK4KbZUMkZ7-sc4Q';
+const SHEET_CSV=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=0`;
+// built-in copy of the sheet, used if the sheet can't be reached
+const BUILTIN=`Section,Group (English),Group (Telugu),Item (English),Item (Telugu),Price,Unit,Available,Popularity,Special,Options
+Tiffins,,,Idli (3 pcs),ఇడ్లీ (3),30,plate,Yes,420,No,
+Tiffins,,,Pesarattu Upma,పెసరట్టు ఉప్మా,55,plate,Yes,310,Yes,
+Tiffins,,,Plain Dosa,దోశ,35,plate,Yes,260,No,
+Tiffins,,,Medu Vada (2),వడ (2),30,plate,Yes,200,No,
+Tiffins,,,Puri (3) with curry,పూరీ (3) కూరతో,45,plate,Yes,180,No,
+Tiffins,,,Upma,ఉప్మా,30,plate,Yes,150,No,
+Tiffins,,,Onion Dosa,ఉల్లి దోశ,45,plate,Yes,90,No,
+Tiffins,,,Pongal,పొంగల్,40,plate,No,70,No,
+Meals,,,Andhra Veg Meals,ఆంధ్ర వెజ్ భోజనం,90,meal,Yes,380,No,
+Meals,,,Chicken Curry Meals,చికెన్ కూర భోజనం,150,meal,Yes,300,No,
+Meals,,,Chicken Biryani (Sunday),చికెన్ బిర్యానీ (ఆదివారం),170,plate,No,240,No,none
+Meals,,,Fish Curry Meals (Godavari),గోదావరి చేపల కూర భోజనం,160,meal,Yes,210,Yes,
+Meals,,,Egg Curry Meals,గుడ్డు కూర భోజనం,110,meal,Yes,120,No,
+Meals,,,Curd Rice,పెరుగన్నం,50,plate,Yes,60,No,none
+Juices,,,Buttermilk,మజ్జిగ,15,glass,Yes,220,No,"size,ice"
+Juices,,,Mosambi Juice,బత్తాయి రసం,40,glass,Yes,190,No,
+Juices,,,Lemon Soda,నిమ్మ సోడా,25,glass,Yes,170,No,"size,ice"
+Juices,,,Sugarcane Juice,చెరకు రసం,25,glass,Yes,150,No,
+Juices,,,Watermelon Juice,పుచ్చకాయ రసం,35,glass,Yes,120,Yes,
+Juices,,,Pineapple Juice,అనాస రసం,45,glass,No,60,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Tomato,టమాటా,40,kg,Yes,190,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Onion,ఉల్లిపాయలు,50,kg,Yes,170,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Potato,బంగాళాదుంప,40,kg,Yes,120,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Brinjal,వంకాయ,50,kg,Yes,80,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Lady's finger,బెండకాయ,60,kg,Yes,70,No,
+Fruits & Vegetables,Vegetables,కూరగాయలు,Green chilli,పచ్చిమిర్చి,80,kg,Yes,60,No,
+Fruits & Vegetables,Fruits,పండ్లు,Bananas (dozen),అరటి పండ్లు (డజను),50,dozen,Yes,140,No,
+Fruits & Vegetables,Fruits,పండ్లు,Mango (seasonal),మామిడి (సీజన్),90,kg,No,110,No,
+Fruits & Vegetables,Fruits,పండ్లు,Cut Fruit Bowl,ఫ్రూట్ బౌల్,60,bowl,Yes,90,Yes,
+Fruits & Vegetables,Fruits,పండ్లు,Papaya,బొప్పాయి,40,kg,Yes,60,No,
+Fruits & Vegetables,Fruits,పండ్లు,Guava,జామ,60,kg,Yes,50,No,
+Fruits & Vegetables,Fruits,పండ్లు,Sapota,సపోటా,70,kg,Yes,40,No,
+Travels,,,"Local trip, up to 10 km","లోకల్ ప్రయాణం, 10 కి.మీ. వరకు",250,trip,Yes,45,No,
+Travels,,,Tanuku railway station,తణుకు రైల్వే స్టేషన్,600,trip,Yes,30,No,
+Travels,,,Bhimavaram drop,భీమవరం డ్రాప్,700,trip,Yes,25,No,
+Travels,,,Rajahmundry airport,రాజమండ్రి విమానాశ్రయం,2200,trip,Yes,18,No,
+Travels,,,Full day · 8 hrs / 80 km,పూర్తి రోజు · 8 గం / 80 కి.మీ.,2500,trip,Yes,8,No,
+Mart,,,Milk · 500 ml,పాలు · 500 మి.లీ.,30,pack,Yes,40,No,
+Mart,,,Eggs · dozen,గుడ్లు · డజను,84,pack,Yes,35,No,
+Mart,,,Sona Masoori Rice · 5 kg,సోనా మసూరి బియ్యం · 5 కిలో,300,pack,Yes,30,No,
+Mart,,,Toor Dal · 1 kg,కందిపప్పు · 1 కిలో,160,pack,Yes,22,No,
+Mart,,,Groundnut Oil · 1 L,వేరుశనగ నూనె · 1 లీ.,190,pack,Yes,18,No,
+Mart,,,Jaggery · 1 kg,బెల్లం · 1 కిలో,70,pack,Yes,10,No,`;
 const ICON={
  tiffins:'<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="26" fill="#d9e1f0"/><path d="M10 42 L32 10 L54 42z" fill="#e8a23a"/><path d="M18 42 L32 20 L46 42z" fill="#f6c770"/><circle cx="22" cy="48" r="7" fill="#fff" stroke="#c9d3e6" stroke-width="2"/><circle cx="42" cy="48" r="7" fill="#fff" stroke="#c9d3e6" stroke-width="2"/></svg>',
  meals:'<svg viewBox="0 0 64 64"><path d="M4 34 C4 16 22 6 36 7 C52 8 61 20 60 34 C59 50 44 58 32 58 C16 58 4 48 4 34z" fill="#2f8a3c"/><ellipse cx="32" cy="38" rx="13" ry="9" fill="#fbf7ec"/><circle cx="18" cy="22" r="6" fill="#9c3d1d"/><circle cx="32" cy="17" r="6" fill="#e8a23a"/><circle cx="46" cy="22" r="6" fill="#c8481f"/></svg>',
@@ -167,7 +235,8 @@ const ICON={
  travels:'<svg viewBox="0 0 64 64"><path d="M6 40 V24 C6 20 9 18 13 18 H44 C48 18 51 20 53 24 L58 34 V40z" fill="#f2c14e"/><path d="M14 23 h12 v9 h-12z M30 23 h12 v9 h-12z" fill="#c9d3e6"/><path d="M45 23 h4 l4 9 h-8z" fill="#c9d3e6"/><circle cx="18" cy="42" r="7" fill="#0f2f6b"/><circle cx="46" cy="42" r="7" fill="#0f2f6b"/><circle cx="18" cy="42" r="3" fill="#c9d3e6"/><circle cx="46" cy="42" r="3" fill="#c9d3e6"/></svg>'
 };
 const HEART='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2c14e"/><path d="M32 50s-15-9-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19z" fill="#0f2f6b"/></svg>';
-// option groups: one = pick one, many = pick any; add = rupees added per unit, mul = price multiplier
+const VAN='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".16"/><path d="M8 40 V22 h28 v18z" fill="#fff"/><path d="M36 28 h10 l8 8 v4 h-18z" fill="#f2c14e"/><circle cx="18" cy="42" r="6" fill="#0f2f6b" stroke="#fff" stroke-width="2"/><circle cx="46" cy="42" r="6" fill="#0f2f6b" stroke="#fff" stroke-width="2"/><path d="M14 30 h14" stroke="#1f7a3a" stroke-width="3"/></svg>';
+// option groups: one = pick one, many = pick any; [en, te, +₹, default, price multiplier]
 const G={
  chutney:{en:'Chutney',te:'చట్నీ',type:'many',min:1,c:[['Peanut chutney','వేరుశనగ చట్నీ',0,1],['Ginger chutney','అల్లం చట్నీ',0],['Sambar','సాంబార్',0,1]]},
  tiffinx:{en:'Extras',te:'అదనంగా',type:'many',c:[['Ghee','నెయ్యి',10],['Karam podi','కారం పొడి',5],['Extra chutney','అదనపు చట్నీ',5]]},
@@ -179,87 +248,105 @@ const G={
  weight:{en:'Weight',te:'బరువు',type:'one',c:[['¼ kg','పావు కిలో',0,0,.25],['½ kg','అర కిలో',0,0,.5],['1 kg','1 కిలో',0,1,1],['2 kg','2 కిలోలు',0,0,2]]},
  vehicle:{en:'Vehicle',te:'వాహనం',type:'one',c:[['Swift Dzire · 4 seats','స్విఫ్ట్ డిజైర్ · 4 సీట్లు',0,1,1],['Innova · 7 seats','ఇన్నోవా · 7 సీట్లు',0,0,1.5],['Tempo Traveller · 12 seats','టెంపో ట్రావెలర్ · 12 సీట్లు',0,0,2.5]]}
 };
-const S=[
- {id:'tiffins',en:'Tiffins',te:'టిఫిన్స్',when:['6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],unit:['plate','ప్లేట్'],groups:['chutney','tiffinx'],
+const UNIT={plate:['plate','ప్లేట్'],meal:['meal','భోజనం'],glass:['glass','గ్లాసు'],kg:['kg','కిలో'],dozen:['dozen','డజను'],bowl:['bowl','బౌల్'],pack:['pack','ప్యాక్'],trip:['trip','ట్రిప్']};
+const META={
+ 'tiffins':{id:'tiffins',en:'Tiffins',te:'టిఫిన్స్',when:['6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],groups:['chutney','tiffinx'],
   about:['Hot Andhra breakfast made fresh every morning, served with chutney and sambar.','ప్రతి ఉదయం తాజాగా చేసిన వేడి వేడి ఆంధ్ర అల్పాహారం, చట్నీ మరియు సాంబార్‌తో.'],
-  info:[['Timing','సమయం','6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],['Order','ఆర్డర్','Dine-in, parcel or home delivery','హోటల్‌లో, పార్సెల్ లేదా ఇంటికి డెలివరీ']],
-  items:[['Idli (3 pcs)','ఇడ్లీ (3)',30,420],['Plain Dosa','దోశ',35,260],['Onion Dosa','ఉల్లి దోశ',45,90],['Pesarattu Upma','పెసరట్టు ఉప్మా',55,310],['Upma','ఉప్మా',30,150],['Puri (3) with curry','పూరీ (3) కూరతో',45,180],['Medu Vada (2)','వడ (2)',30,200],['Pongal','పొంగల్',40,70]]},
- {id:'meals',en:'Meals',te:'భోజనం',when:['Lunch 12:30 – 3 PM · Dinner 7 – 9:30 PM','మధ్యాహ్నం 12:30 – 3 · రాత్రి 7 – 9:30'],unit:['meal','భోజనం'],groups:['curry','mealx'],
+  info:[['Timing','సమయం','6:30 – 10:30 AM','ఉదయం 6:30 – 10:30'],['Order','ఆర్డర్','Dine-in, parcel or home delivery','హోటల్‌లో, పార్సెల్ లేదా ఇంటికి డెలివరీ']]},
+ 'meals':{id:'meals',en:'Meals',te:'భోజనం',when:['Lunch 12:30 – 3 PM · Dinner 7 – 9:30 PM','మధ్యాహ్నం 12:30 – 3 · రాత్రి 7 – 9:30'],groups:['curry','mealx'],
   about:['Full Andhra meals for lunch and dinner on a banana leaf: rice, curry, pappu or sambar, rasam, curd, pickle and appadam.','అరటి ఆకులో పూర్తి ఆంధ్ర భోజనం: అన్నం, కూర, పప్పు లేదా సాంబార్, రసం, పెరుగు, పచ్చడి, అప్పడం.'],
-  info:[['Lunch','మధ్యాహ్నం','12:30 – 3:00 PM','మధ్యాహ్నం 12:30 – 3:00'],['Dinner','రాత్రి','7:00 – 9:30 PM','రాత్రి 7:00 – 9:30'],['Bulk orders','బల్క్ ఆర్డర్లు','Functions and church events','శుభకార్యాలు, చర్చి కార్యక్రమాలు']],
-  items:[['Andhra Veg Meals','ఆంధ్ర వెజ్ భోజనం',90,380],['Egg Curry Meals','గుడ్డు కూర భోజనం',110,120],['Chicken Curry Meals','చికెన్ కూర భోజనం',150,300],['Fish Curry Meals (Godavari)','గోదావరి చేపల కూర భోజనం',160,210],['Chicken Biryani (Sunday)','చికెన్ బిర్యానీ (ఆదివారం)',170,240,1],['Curd Rice','పెరుగన్నం',50,60,1]]},
- {id:'juices',en:'Juices',te:'జ్యూస్‌లు',when:['10 AM – 9 PM','ఉదయం 10 – రాత్రి 9'],unit:['juice','జ్యూస్'],groups:['size','sugar','ice'],
+  info:[['Lunch','మధ్యాహ్నం','12:30 – 3:00 PM','మధ్యాహ్నం 12:30 – 3:00'],['Dinner','రాత్రి','7:00 – 9:30 PM','రాత్రి 7:00 – 9:30'],['Bulk orders','బల్క్ ఆర్డర్లు','Functions and church events','శుభకార్యాలు, చర్చి కార్యక్రమాలు']]},
+ 'juices':{id:'juices',en:'Juices',te:'జ్యూస్‌లు',when:['10 AM – 9 PM','ఉదయం 10 – రాత్రి 9'],groups:['size','sugar','ice'],
   about:['Fresh juices made to order with filtered water. No artificial colour.','ఫిల్టర్ నీటితో అప్పటికప్పుడు చేసే తాజా జ్యూస్‌లు. కృత్రిమ రంగులు లేవు.'],
-  info:[['Timing','సమయం','10:00 AM – 9:00 PM','ఉదయం 10 – రాత్రి 9'],['Sizes','పరిమాణాలు','Glass 250 ml · Bottle 500 ml','గ్లాసు 250 మి.లీ. · బాటిల్ 500 మి.లీ.']],
-  items:[['Sugarcane Juice','చెరకు రసం',25,150],['Mosambi Juice','బత్తాయి రసం',40,190],['Watermelon Juice','పుచ్చకాయ రసం',35,120],['Pineapple Juice','అనాస రసం',45,60],['Lemon Soda','నిమ్మ సోడా',25,170,['size','ice']],['Buttermilk','మజ్జిగ',15,220,['size','ice']]]},
- {id:'fruits',en:'Fruits & Vegetables',te:'పండ్లు & కూరగాయలు',when:['7 AM – 9 PM','ఉదయం 7 – రాత్రి 9'],unit:['pack','ప్యాక్'],groups:['weight'],
+  info:[['Timing','సమయం','10:00 AM – 9:00 PM','ఉదయం 10 – రాత్రి 9'],['Sizes','పరిమాణాలు','Glass 250 ml · Bottle 500 ml','గ్లాసు 250 మి.లీ. · బాటిల్ 500 మి.లీ.']]},
+ 'fruits & vegetables':{id:'fruits',en:'Fruits & Vegetables',te:'పండ్లు & కూరగాయలు',when:['7 AM – 9 PM','ఉదయం 7 – రాత్రి 9'],groups:[],
   about:['Fresh fruits and vegetables from Godavari farms. Choose ¼ kg, ½ kg, 1 kg or 2 kg.','గోదావరి పొలాల నుండి తాజా పండ్లు, కూరగాయలు. పావు కిలో, అర కిలో, 1 కిలో లేదా 2 కిలోలు ఎంచుకోండి.'],
-  info:[['Timing','సమయం','7:00 AM – 9:00 PM','ఉదయం 7 – రాత్రి 9'],['Prices','ధరలు','Per kg; your weight is calculated','కిలో ధర; మీ బరువుకు లెక్కిస్తాము']],
-  items:[['Tomato','టమాటా',40,190],['Onion','ఉల్లిపాయలు',50,170],['Potato','బంగాళాదుంప',40,120],['Brinjal','వంకాయ',50,80],['Lady\'s finger','బెండకాయ',60,70],['Green chilli','పచ్చిమిర్చి',80,60],['Papaya','బొప్పాయి',40,60],['Guava','జామ',60,50],['Sapota','సపోటా',70,40],['Mango (seasonal)','మామిడి (సీజన్)',90,110],['Bananas (dozen)','అరటి పండ్లు (డజను)',50,140,[]],['Cut Fruit Bowl','ఫ్రూట్ బౌల్',60,90,[]]]},
- {id:'travels',en:'Travels',te:'ట్రావెల్స్',when:['24 hours on booking','బుకింగ్‌పై 24 గంటలు'],unit:['trip','ట్రిప్'],groups:['vehicle'],
+  info:[['Timing','సమయం','7:00 AM – 9:00 PM','ఉదయం 7 – రాత్రి 9'],['Prices','ధరలు','Per kg; we calculate your weight','కిలో ధర; మీ బరువుకు లెక్కిస్తాము']]},
+ 'travels':{id:'travels',en:'Travels',te:'ట్రావెల్స్',when:['24 hours on booking','బుకింగ్‌పై 24 గంటలు'],groups:['vehicle'],
   about:['Clean cars with careful drivers for local trips, station and airport drops, and family and church events.','లోకల్ ప్రయాణాలు, స్టేషన్ & ఎయిర్‌పోర్ట్ డ్రాప్, కుటుంబ మరియు చర్చి కార్యక్రమాలకు శుభ్రమైన కార్లు, జాగ్రత్తగల డ్రైవర్లు.'],
-  info:[['Booking','బుకింగ్','Call or WhatsApp, 24 hours','కాల్ లేదా వాట్సాప్, 24 గంటలు'],['Vehicles','వాహనాలు','Dzire (4) · Innova (7) · Tempo (12)','డిజైర్ (4) · ఇన్నోవా (7) · టెంపో (12)']],
-  items:[['Local trip, up to 10 km','లోకల్ ప్రయాణం, 10 కి.మీ. వరకు',250,45],['Bhimavaram drop','భీమవరం డ్రాప్',700,25],['Tanuku railway station','తణుకు రైల్వే స్టేషన్',600,30],['Rajahmundry airport','రాజమండ్రి విమానాశ్రయం',2200,18],['Full day · 8 hrs / 80 km','పూర్తి రోజు · 8 గం / 80 కి.మీ.',2500,8]]},
- {id:'mart',en:'Mart',te:'కిరాణా',when:['7 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],unit:['pack','ప్యాక్'],groups:[],
+  info:[['Booking','బుకింగ్','Call or WhatsApp, 24 hours','కాల్ లేదా వాట్సాప్, 24 గంటలు'],['Vehicles','వాహనాలు','Dzire (4) · Innova (7) · Tempo (12)','డిజైర్ (4) · ఇన్నోవా (7) · టెంపో (12)']]},
+ 'mart':{id:'mart',en:'Mart',te:'కిరాణా',when:['7 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],groups:[],
   about:['Daily groceries at fair prices, delivered to your home the same day.','న్యాయమైన ధరలకు రోజువారీ కిరాణా సరుకులు, అదే రోజు ఇంటికి డెలివరీ.'],
-  info:[['Timing','సమయం','7:00 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],['Delivery','డెలివరీ','Same day','అదే రోజు']],
-  items:[['Sona Masoori Rice · 5 kg','సోనా మసూరి బియ్యం · 5 కిలో',300,30],['Toor Dal · 1 kg','కందిపప్పు · 1 కిలో',160,22],['Groundnut Oil · 1 L','వేరుశనగ నూనె · 1 లీ.',190,18],['Milk · 500 ml','పాలు · 500 మి.లీ.',30,40],['Eggs · dozen','గుడ్లు · డజను',84,35],['Jaggery · 1 kg','బెల్లం · 1 కిలో',70,10]]}
-];
-// items: [en, te, price, orders, groups override] – always shown most ordered first; services too
-S.forEach(s=>{s.items=s.items.map((it,i)=>({en:it[0],te:it[1],p:it[2],ord:it[3],g:Array.isArray(it[4])?it[4]:s.groups,i})).sort((a,b)=>b.ord-a.ord);s.total=s.items.reduce((a,it)=>a+it.ord,0)});
-S.sort((a,b)=>b.total-a.total);
+  info:[['Timing','సమయం','7:00 AM – 9:30 PM','ఉదయం 7 – రాత్రి 9:30'],['Delivery','డెలివరీ','Same day','అదే రోజు']]}
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+const yes=v=>/^(y|yes|true|1|అవును)$/i.test(String(v).trim());
+let S=[],NOTICE=[],SOURCE='built-in';
+function build(text){
+  const rows=csv(text).filter(r=>r.some(x=>x.trim()));rows.shift();
+  const by={};NOTICE=[];
+  rows.forEach((r,i)=>{const [sec,grp,grpTe,en,te,price,unit,av,pop,sp,opt]=r.map(x=>(x||'').trim());
+    if(/^notice$/i.test(sec)){if(en&&yes(av||'yes'))NOTICE.push([en,te]);return}
+    const m=META[sec.toLowerCase()];if(!m||!en)return;
+    const u=(unit||'').toLowerCase();let g=/^none$/i.test(opt)?[]:opt?opt.split(/[,;]/).map(x=>x.trim().toLowerCase()).filter(x=>G[x]):m.groups.slice();
+    if(u==='kg'&&!g.includes('weight'))g=['weight',...g];
+    (by[m.id]=by[m.id]||{...m,items:[]}).items.push({i,en,te,p:+String(price).replace(/[^\d.]/g,'')||0,unit:UNIT[u]||['item','ఒక్కటి'],kg:u==='kg',av:av===''?true:yes(av),ord:+pop||0,sp:yes(sp),g,grp,grpTe});});
+  S=Object.values(by);S.forEach(s=>{s.items.sort((a,b)=>(b.av-a.av)||(b.ord-a.ord));s.total=s.items.reduce((a,it)=>a+it.ord,0)});S.sort((a,b)=>b.total-a.total);
+}
+build(BUILTIN);
 const view=document.getElementById('view'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
 const rs=n=>'₹'+Math.round(n);
-let cart=[];try{cart=JSON.parse(localStorage.getItem('mh_cart2')||'[]')}catch(e){cart=[]}
-const save=()=>{try{localStorage.setItem('mh_cart2',JSON.stringify(cart))}catch(e){}};
-const perUnit=(it,g)=>{let add=0,mul=1;g&&Object.entries(g).forEach(([k,sel])=>sel.forEach(j=>{const c=G[k].c[j];add+=c[2]||0;if(c[4])mul*=c[4]}));return it.p*mul+add};
+let cart=[];try{cart=JSON.parse(localStorage.getItem('mh_cart3')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('mh_cart3',JSON.stringify(cart))}catch(e){}};
+const perUnit=(it,sel)=>{let add=0,mul=1;Object.entries(sel).forEach(([k,js])=>js.forEach(j=>{const c=G[k].c[j];add+=c[2]||0;if(c[4])mul*=c[4]}));return it.p*mul+add};
 function home(){
-  view.innerHTML=`<div class="promise">${HEART}<span><b>All income from these services goes to the daily needs of the children at Mary House of Compassion. Please be a part of it by buying or ordering from here.</b><span class="te">ఈ సేవల ద్వారా వచ్చే ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ పిల్లల రోజువారీ అవసరాల కొరకే. ఇక్కడ కొనుగోలు చేసి లేదా ఆర్డర్ చేసి మీరూ ఇందులో భాగస్వాములు అవ్వండి.</span><span class="chips"><span class="chip">🏠 Home delivery · ఇంటి వద్దకే డెలివరీ</span><span class="chip">📞 +91 98663 78567</span></span></span></div>
-  <div class="sec-head" id="services"><div><h2>Our services</h2><p class="te">మా సేవలు</p></div><p>Tap a service to order · <span class="te">ఆర్డర్ చేయడానికి సేవను ఎంచుకోండి</span></p></div>
-  <div class="grid">${S.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when[0]}<br><span class="te" style="font-size:.84rem;font-weight:600;display:inline">${s.when[1]}</span></span></span></button>`).join('')}</div>
-  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Orphanage Home · Mary House of Compassion Trust</h3><span class="te">అనాథ పిల్లల గృహం · మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><span class="when">Every order supports our children · <span class="te" style="display:inline;font-size:.84rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లలకు సహాయం</span></span></span><span class="go">Visit →<br><span class="te" style="font-size:.85rem">చూడండి →</span></span></button>
+  const specials=S.flatMap(s=>s.items.filter(it=>it.sp&&it.av).map(it=>({s,it})));
+  view.innerHTML=`${NOTICE.map(([en,te])=>`<div class="notice">${esc(en)}<span class="te">${esc(te)}</span></div>`).join('')}
+  <div class="deliver"><div class="d1">${VAN}<span><h3>Home delivery available</h3><span class="te">ఇంటి వద్దకే డెలివరీ అందుబాటులో ఉంది</span></span></div>
+   <div class="d2"><b>Within Oduru – free · ఓడూరులో – ఉచితం</b><p>We deliver to your door at no extra cost.</p><p class="te">అదనపు ఛార్జీ లేకుండా మీ ఇంటి వద్దకే అందిస్తాము.</p></div>
+   <div class="d3"><b>Outside Oduru · ఓడూరు బయట</b><p>A small charge based on distance, confirmed with you before delivery.</p><p class="te">దూరాన్ని బట్టి చిన్న ఛార్జీ, డెలివరీకి ముందే మీకు తెలియజేస్తాము.</p></div></div>
+  <div class="promise">${HEART}<span><b>All income from Mary House Supermarket &amp; Services goes to the daily needs of the children of Mary House of Compassion Trust. Kindly be a part of it by buying or ordering from us.</b><span class="te">మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్ ద్వారా వచ్చే ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ పిల్లల రోజువారీ అవసరాల కొరకే. దయచేసి మా వద్ద కొనుగోలు చేసి లేదా ఆర్డర్ చేసి ఇందులో భాగస్వాములు అవ్వండి.</span></span></div>
+  ${specials.length?`<div class="sec-head"><div><h2>Today's specials</h2><p class="te">ఈరోజు ప్రత్యేకం</p></div></div>
+  <div class="specs">${specials.map(({s,it})=>`<button class="spec" data-s="${s.id}" data-i="${it.i}"><b>${esc(it.en)}</b><span class="te">${esc(it.te)}</span><small>${rs(it.p)} · ${s.en} · ${s.te}</small></button>`).join('')}</div>`:''}
+  <div class="sec-head" id="services"><div><h2>Our services</h2><p class="te">మా సేవలు</p></div><p>Please choose a service · <span class="te">దయచేసి సేవను ఎంచుకోండి</span></p></div>
+  <div class="grid">${S.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when[0]}<br><span class="te" style="font-size:.82rem;font-weight:600;display:inline">${s.when[1]}</span></span></span></button>`).join('')}</div>
+  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Orphanage Home · Mary House of Compassion Trust</h3><span class="te">అనాథ పిల్లల గృహం · మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><span class="when">Every order supports our children · <span class="te" style="display:inline;font-size:.82rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లలకు సహాయం</span></span></span><span class="go">Visit →<br><span class="te" style="font-size:.85rem">చూడండి →</span></span></button>
   <section class="founders"><div class="sec-head"><div><h2>Founders</h2><p class="te">స్థాపకులు</p></div></div>
   <div class="fgrid">
    <div class="fcard"><span class="role">FOUNDER · స్థాపకులు</span><h3>Bishop P. Moses</h3><span class="te">బిషప్ పి. మోషే</span><p>Founder &amp; Senior Bishop, Holy Spirit Prayer House (IPC), Oduru. Founder and Director of Mary House of Compassion Trust.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC), ఓడూరు స్థాపకులు &amp; సీనియర్ బిషప్. మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ స్థాపకులు మరియు డైరెక్టర్.</p></div>
-   <div class="fcard"><span class="role">CO-FOUNDER · సహ స్థాపకులు</span><h3>Bro. Billygraham Moses</h3><span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><p>Co-Founder &amp; Minister, Holy Spirit Prayer House (IPC). For orders, delivery and bookings call or WhatsApp <a href="tel:+919866378567">+91 98663 78567</a>.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC) సహ స్థాపకులు &amp; సేవకులు. ఆర్డర్లు, డెలివరీ, బుకింగ్ కొరకు కాల్ లేదా వాట్సాప్ చేయండి.</p></div>
+   <div class="fcard"><span class="role">CO-FOUNDER · సహ స్థాపకులు</span><h3>Bro. Billygraham Moses</h3><span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><p>Co-Founder &amp; Minister, Holy Spirit Prayer House (IPC). For orders, delivery and bookings, kindly call or WhatsApp <a href="tel:+919866378567">+91 98663 78567</a>.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC) సహ స్థాపకులు &amp; సేవకులు. ఆర్డర్లు, డెలివరీ, బుకింగ్ కొరకు దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.</p></div>
   </div></section>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+  view.querySelectorAll('.spec').forEach(b=>b.onclick=()=>{const s=S.find(x=>x.id===b.dataset.s);custom(s,s.items.find(x=>x.i==b.dataset.i))});
   window.scrollTo({top:0});
 }
+function row(s,it,r){const tr=s.id==='travels';return `<li class="${it.av?'':'off'}"><span><b>${esc(it.en)}</b>${it.sp&&it.av?'<span class="tag sp">Today\'s special · ఈరోజు ప్రత్యేకం</span>':r<2&&it.av?'<span class="tag">Popular · ప్రజాదరణ</span>':''}<span class="te">${esc(it.te)}</span>${it.g.length?`<small>${it.g.map(k=>G[k].en).join(' · ')} · ${it.g.map(k=>G[k].te).join(' · ')}</small>`:''}</span><span class="price">${rs(it.p)}<span>${it.kg?'per kg · కిలో':tr?'per trip · ట్రిప్‌కు':'per '+it.unit[0]+' · '+it.unit[1]}</span></span>${it.av?`<button class="add" data-i="${it.i}">Add · జోడించు</button>`:'<span class="na">Not available today<br>ఈరోజు అందుబాటులో లేదు</span>'}</li>`}
 function detail(s){
-  const tr=s.id==='travels';
+  const tr=s.id==='travels';let r=0;
+  const groups=[];s.items.forEach(it=>{const k=it.grp||'';let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,te:it.grpTe,list:[]});g.list.push(it)});
   view.innerHTML=`<button class="back" id="back">← All services · అన్ని సేవలు</button>
   <div class="detail"><div class="dcard">${ICON[s.id]}<h2>${s.en}</h2><div class="te">${s.te}</div><p>${s.about[0]}</p><p class="te">${s.about[1]}</p>
   <dl>${s.info.map(([k,kt,v,vt])=>`<dt>${k}<br><span class="te" style="font-size:.8rem">${kt}</span></dt><dd>${v}<span class="te">${vt}</span></dd>`).join('')}</dl>
-  <a class="btn solid" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Mary House of Compassion, I want to '+(tr?'book a ride':'order from '+s.en))}">WhatsApp · వాట్సాప్</a>
+  <a class="btn solid" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Mary House Supermarket & Services, I would like to '+(tr?'book a ride':'order from '+s.en))}">WhatsApp · వాట్సాప్</a>
   <a class="dphone" href="tel:+919866378567">Call · కాల్: <b>+91 98663 78567</b></a>
-  <div class="dnote">${tr?'Pick-up from your home.':'Home delivery available.'} All income goes to the children of Mary House of Compassion.<span class="te">${tr?'మీ ఇంటి వద్దనే పికప్.':'ఇంటి వద్దకే డెలివరీ.'} ఈ ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ పిల్లల కొరకే.</span></div></div>
+  <div class="dnote">${tr?'Pick-up from your home.':'Free home delivery within Oduru; outside Oduru a small charge by distance.'}<span class="te">${tr?'మీ ఇంటి వద్దనే పికప్.':'ఓడూరులో ఉచిత హోమ్ డెలివరీ; బయట దూరాన్ని బట్టి చిన్న ఛార్జీ.'}</span></div></div>
   <div><div class="sec-head"><div><h2>${tr?'Trips &amp; fares':'Menu &amp; prices'}</h2><p class="te">${tr?'ప్రయాణాలు &amp; ఛార్జీలు':'మెనూ &amp; ధరలు'}</p></div><p>Most ordered first · <span class="te">ఎక్కువ ఆర్డర్లు ముందుగా</span></p></div>
-  <ul class="items">${s.items.map((it,r)=>`<li><span><b>${it.en}</b>${r<2?'<span class="tag">Popular · ప్రజాదరణ</span>':''}<span class="te">${it.te}</span>${it.g.length?`<small>${it.g.map(k=>G[k].en).join(' · ')} · ${it.g.map(k=>G[k].te).join(' · ')}</small>`:''}</span><span class="price">${rs(it.p)}<span>${it.g.includes('weight')?'per kg · కిలో':tr?'per trip · ట్రిప్‌కు':'each · ఒక్కటి'}</span></span><button class="add" data-i="${it.i}">Add · జోడించు</button></li>`).join('')}</ul>
-  <p class="note">Prices and timings are sample figures for this preview. · ధరలు మరియు సమయాలు ఉదాహరణ మాత్రమే.</p></div></div>`;
+  ${groups.map(g=>`${g.k?`<div class="sub">${esc(g.k)}<span>${esc(g.te)}</span></div>`:''}<ul class="items">${g.list.map(it=>row(s,it,r++)).join('')}</ul>`).join('')}
+  <p class="note">Menu, prices and availability are updated daily. · మెనూ, ధరలు, లభ్యత ప్రతిరోజు నవీకరించబడతాయి.</p></div></div>`;
   document.getElementById('back').onclick=()=>{location.hash=''};
   view.querySelectorAll('.add').forEach(b=>b.onclick=()=>custom(s,s.items.find(x=>x.i==b.dataset.i)));
   window.scrollTo({top:0});
 }
-// customise sheet: options + quantity, like ordering at the counter
 function custom(s,it){
   const sel={};it.g.forEach(k=>{sel[k]=G[k].c.map((c,j)=>c[3]?j:-1).filter(j=>j>=0)});
   let q=1;
-  const draw=()=>{
-    const each=perUnit(it,sel);
-    panel.innerHTML=`<h3>${it.en}<span class="te">${it.te}</span></h3>
+  const draw=()=>{const each=perUnit(it,sel);
+    panel.innerHTML=`<h3>${esc(it.en)}<span class="te">${esc(it.te)}</span></h3>
     ${it.g.map(k=>{const g=G[k];return `<div class="grp"><b>${g.en} · <span class="te">${g.te}</span> <span>${g.type==='many'?'(choose any · ఎన్నైనా)':'(choose one · ఒకటి)'}</span></b><div class="opts">${g.c.map((c,j)=>`<button class="opt ${sel[k].includes(j)?'on':''}" data-k="${k}" data-j="${j}">${c[0]}${c[2]?` +₹${c[2]}`:''}<span class="te">${c[1]}</span></button>`).join('')}</div></div>`}).join('')}
-    <div class="grp"><b>Quantity · <span class="te">పరిమాణం</span> <span>(${s.unit[0]} · ${s.unit[1]})</span></b><div class="qty"><button id="qm" aria-label="Less">−</button><output id="qv">${q}</output><button id="qp" aria-label="More">+</button><span style="color:var(--soft);font-size:.9rem">${rs(each)} each · ఒక్కొక్కటి</span></div></div>
-    <div class="sumrow"><span>Total · మొత్తం<br><span class="tot">${rs(each*q)}</span></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cx" style="background:transparent;color:var(--ink)">Cancel · రద్దు</button><button class="btn solid" id="ok">Add to order · ఆర్డర్‌కు జోడించు</button></span></div>`;
+    <div class="grp"><b>Quantity · <span class="te">సంఖ్య</span> <span>(${it.kg?'packs · ప్యాకెట్లు':it.unit[0]+' · '+it.unit[1]})</span></b><div class="qty"><button id="qm" aria-label="Less">−</button><output id="qv">${q}</output><button id="qp" aria-label="More">+</button><span style="color:var(--soft);font-size:.9rem">${rs(each)} each · ఒక్కొక్కటి</span></div></div>
+    <div class="sumrow"><span>Total · మొత్తం<br><span class="tot">${rs(each*q)}</span></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" id="cx">Cancel · రద్దు</button><button class="btn solid" id="ok">Add to order · ఆర్డర్‌కు జోడించు</button></span></div>`;
     panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,j=+b.dataset.j,g=G[k];
       if(g.type==='one')sel[k]=[j];else{sel[k]=sel[k].includes(j)?sel[k].filter(x=>x!==j):[...sel[k],j];if(g.min&&!sel[k].length)sel[k]=[j]}draw()});
     document.getElementById('qm').onclick=()=>{if(q>1){q--;draw()}};
     document.getElementById('qp').onclick=()=>{if(q<50){q++;draw()}};
     document.getElementById('cx').onclick=close;
-    document.getElementById('ok').onclick=()=>{const opt=it.g.map(k=>sel[k].map(j=>G[k].c[j][0]).join(' + ')).filter(Boolean);
-      const optTe=it.g.map(k=>sel[k].map(j=>G[k].c[j][1]).join(' + ')).filter(Boolean);
-      cart.push({en:it.en,te:it.te,opt,optTe,q,each:Math.round(each),unit:s.unit});save();bar();
-      panel.innerHTML=`<h3>Added to your order<span class="te">మీ ఆర్డర్‌కు జోడించబడింది</span></h3><p>${q} × ${it.en}${opt.length?' – '+opt.join(', '):''}</p><div class="sumrow"><button class="btn" id="more" style="background:transparent;color:var(--ink)">Add more · ఇంకా జోడించు</button><button class="btn solid" id="see">View order · ఆర్డర్ చూడండి</button></div>`;
+    document.getElementById('ok').onclick=()=>{const opt=it.g.map(k=>sel[k].map(j=>G[k].c[j][0]).join(' + ')).filter(Boolean),optTe=it.g.map(k=>sel[k].map(j=>G[k].c[j][1]).join(' + ')).filter(Boolean);
+      cart.push({en:it.en,te:it.te,opt,optTe,q,each:Math.round(each),svc:s.id});save();bar();
+      panel.innerHTML=`<h3>Thank you! Added to your order<span class="te">ధన్యవాదాలు! మీ ఆర్డర్‌కు జోడించబడింది</span></h3><p>${q} × ${esc(it.en)}${opt.length?' – '+esc(opt.join(', ')):''}</p><div class="sumrow"><button class="btn line" id="more">Add more · ఇంకా జోడించు</button><button class="btn solid" id="see">View order · ఆర్డర్ చూడండి</button></div>`;
       document.getElementById('more').onclick=close;document.getElementById('see').onclick=showCart};
   };
   sheet.hidden=false;draw();
@@ -268,21 +355,28 @@ function close(){sheet.hidden=true}
 sheet.onclick=e=>{if(e.target===sheet)close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const total=()=>cart.reduce((a,l)=>a+l.each*l.q,0);
-function bar(){const el=document.getElementById('cartbar');el.hidden=!cart.length;if(!cart.length)return;const n=cart.reduce((a,l)=>a+l.q,0);
-  document.getElementById('cartTxt').innerHTML=`${n} item${n>1?'s':''} · ${rs(total())}<small>This order helps our children · ఈ ఆర్డర్ మా పిల్లలకు సహాయం</small>`}
+function bar(){const el=document.getElementById('cartbar');el.hidden=!cart.length;document.body.classList.toggle('has-cart',!!cart.length);if(!cart.length)return;const n=cart.reduce((a,l)=>a+l.q,0);
+  document.getElementById('cartTxt').innerHTML=`${n} item${n>1?'s':''} · ${rs(total())}<small>Thank you for helping our children · ధన్యవాదాలు</small>`}
 function showCart(){
-  sheet.hidden=false;
+  sheet.hidden=false;let area='in';
+  const onlyTravel=cart.every(l=>l.svc==='travels');
+  const draw=()=>{
   panel.innerHTML=`<h3>Your order<span class="te">మీ ఆర్డర్</span></h3>
-  <ul class="lines">${cart.map((l,i)=>`<li><span><b>${l.q} × ${l.en}</b> <span class="te">${l.te}</span>${l.opt.length?`<small>${l.opt.join(' · ')}</small><small class="te">${l.optTe.join(' · ')}</small>`:''}<button class="rm" data-i="${i}">Remove · తొలగించు</button></span><span class="price">${rs(l.each*l.q)}</span></li>`).join('')}</ul>
-  <form id="of"><label for="oName">Name · <span class="te">పేరు</span></label><input id="oName" autocomplete="name">
-  <label for="oAddr">Delivery address / pick-up place · <span class="te">డెలివరీ చిరునామా / పికప్ స్థలం</span></label><textarea id="oAddr" rows="2"></textarea>
-  <label for="oWhen">When · <span class="te">ఎప్పుడు</span> <span>(e.g. today 8 AM · ఉదా. ఈరోజు ఉదయం 8)</span></label><input id="oWhen">
-  <div class="sumrow"><span>Total · మొత్తం<br><span class="tot">${rs(total())}</span></span><button class="btn solid" type="submit">Order on WhatsApp · వాట్సాప్‌లో ఆర్డర్</button></div><div id="om"></div></form>`;
-  panel.querySelectorAll('.rm').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.i,1);save();bar();cart.length?showCart():close()});
+  <ul class="lines">${cart.map((l,i)=>`<li><span><b>${l.q} × ${esc(l.en)}</b> <span class="te">${esc(l.te)}</span>${l.opt.length?`<small>${esc(l.opt.join(' · '))}</small><small class="te">${esc(l.optTe.join(' · '))}</small>`:''}<button class="rm" data-i="${i}">Remove · తొలగించు</button></span><span class="price">${rs(l.each*l.q)}</span></li>`).join('')}</ul>
+  <form id="of"><label for="oName">Your name · <span class="te">మీ పేరు</span></label><input id="oName" autocomplete="name">
+  <label>${onlyTravel?'Pick-up area · <span class="te">పికప్ ప్రాంతం</span>':'Delivery area · <span class="te">డెలివరీ ప్రాంతం</span>'}</label>
+  <div class="area"><button type="button" class="opt ${area==='in'?'on':''}" data-a="in">Within Oduru${onlyTravel?'':' – free'}<span class="te">ఓడూరులో${onlyTravel?'':' – ఉచితం'}</span></button><button type="button" class="opt ${area==='out'?'on':''}" data-a="out">Outside Oduru${onlyTravel?'':' – charge by distance'}<span class="te">ఓడూరు బయట${onlyTravel?'':' – దూరాన్ని బట్టి ఛార్జీ'}</span></button></div>
+  <label for="oAddr">Address${area==='out'?' and village':''} · <span class="te">చిరునామా${area==='out'?' మరియు గ్రామం':''}</span></label><textarea id="oAddr" rows="2"></textarea>
+  <label for="oWhen">Preferred time · <span class="te">కావలసిన సమయం</span> <span>(e.g. today 8 AM · ఉదా. ఈరోజు ఉదయం 8)</span></label><input id="oWhen">
+  ${area==='out'&&!onlyTravel?'<p class="note">We will kindly confirm the delivery charge with you on WhatsApp before delivery. · డెలివరీ ఛార్జీని ముందుగానే వాట్సాప్‌లో తెలియజేస్తాము.</p>':''}
+  <div class="sumrow"><span>Total · మొత్తం<br><span class="tot">${rs(total())}</span>${area==='out'&&!onlyTravel?'<small style="display:block;color:var(--soft)">+ delivery charge · + డెలివరీ ఛార్జీ</small>':''}</span><button class="btn solid" type="submit">Order on WhatsApp · వాట్సాప్‌లో ఆర్డర్</button></div><div id="om"></div></form>`;
+  panel.querySelectorAll('.rm').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.i,1);save();bar();cart.length?draw():close()});
+  panel.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const n=document.getElementById('oName').value,a=document.getElementById('oAddr').value,w=document.getElementById('oWhen').value;area=b.dataset.a;draw();document.getElementById('oName').value=n;document.getElementById('oAddr').value=a;document.getElementById('oWhen').value=w});
   document.getElementById('of').onsubmit=e=>{e.preventDefault();const n=document.getElementById('oName').value.trim(),a=document.getElementById('oAddr').value.trim(),w=document.getElementById('oWhen').value.trim();
-    if(!n||!a){document.getElementById('om').innerHTML='<div class="msg err">Please enter your name and address. · దయచేసి పేరు, చిరునామా ఇవ్వండి.</div>';return}
-    const msg=`Hello Mary House of Compassion, I would like to order:\n${cart.map(l=>`- ${l.q} × ${l.en}${l.opt.length?' ('+l.opt.join(', ')+')':''} = ₹${l.each*l.q}`).join('\n')}\nTotal: ₹${total()}\nName: ${n}\nAddress: ${a}${w?'\nWhen: '+w:''}`;
+    if(!n||!a){document.getElementById('om').innerHTML='<div class="msg err">Kindly enter your name and address. · దయచేసి మీ పేరు, చిరునామా ఇవ్వండి.</div>';return}
+    const msg=`Hello Mary House Supermarket & Services, I would like to order:\n${cart.map(l=>`- ${l.q} × ${l.en}${l.opt.length?' ('+l.opt.join(', ')+')':''} = ₹${l.each*l.q}`).join('\n')}\nTotal: ₹${total()}${area==='out'&&!onlyTravel?' + delivery charge':''}\nName: ${n}\n${area==='in'?'Area: Within Oduru':'Area: Outside Oduru'}\nAddress: ${a}${w?'\nPreferred time: '+w:''}\nThank you.`;
     location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)};
+  };draw();
 }
 document.getElementById('viewOrder').onclick=showCart;
 // ---------- Orphanage Home: on the live site it shows the real orphanage page, always current ----------
@@ -299,33 +393,34 @@ function orphan(){
   }
   view.innerHTML=`<button class="back" id="back">← All services · అన్ని సేవలు</button>
   <div class="detail"><div class="dcard">${HEART.replace('<svg','<svg style="width:84px;height:84px"')}<h2>Orphanage Home</h2><div class="te">అనాథ పిల్లల గృహం</div>
-  <p>Mary House of Compassion Trust, Oduru. All income from Kitchen, Mart and Travels goes to these children.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్, ఓడూరు. కిచెన్, మార్ట్, ట్రావెల్స్ ఆదాయం అంతా ఈ పిల్లల కొరకే.</p>
+  <p>Mary House of Compassion Trust, Oduru. All income from Mary House Supermarket &amp; Services goes to these children.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్, ఓడూరు. మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్ ఆదాయం అంతా ఈ పిల్లల కొరకే.</p>
   <div class="big">15</div><p style="margin-top:2px">children in our home · <span class="te">మా గృహంలో పిల్లలు</span></p>
   <a class="btn solid" href="${ORPH}" style="margin-top:14px">Visit the home page · పేజీ చూడండి</a></div>
   <div class="ob">
    <section><h3>A Home for Children Who Need One<span class="te">ఇల్లు అవసరమైన పిల్లలకు ఒక ఇల్లు</span></h3><p>Mary House of Compassion Trust gives children in need a safe home, food, schooling and care in Oduru.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ ఓడూరులో అవసరంలో ఉన్న పిల్లలకు సురక్షితమైన ఇల్లు, భోజనం, చదువు, సంరక్షణ ఇస్తుంది.</p></section>
    <section><h3>From One Christmas Meal to a Home<span class="te">ఒక క్రిస్మస్ భోజనం నుండి ఒక ఇల్లు వరకు</span></h3><p>At Christmas 2024, Bishop P. Moses held a programme for children from a poor area and gave them a Christmas meal. Watching them eat, he felt a burden: this joy shouldn't last only one day. These children needed it all year.</p><p class="te">2024 క్రిస్మస్ సమయంలో బిషప్ పి. మోషే గారు ఒక పేద ప్రాంతంలోని పిల్లల కొరకు కార్యక్రమం పెట్టి వారికి క్రిస్మస్ భోజనం పెట్టారు. వారు తింటుంటే చూసి ఆయనకు ఒక భారం కలిగింది: ఈ సంతోషం ఒక్క రోజుకే ఉండకూడదు. ఈ పిల్లలకు సంవత్సరమంతా అది కావాలి.</p></section>
   </div></div>
-  <p class="note">Preview: saved summary. On the live website this section shows the full orphanage page, always the latest. · లైవ్ వెబ్‌సైట్‌లో పూర్తి పేజీ కనిపిస్తుంది.</p>`;
+  <p class="note">On the live website this section shows the full orphanage page, always the latest. · లైవ్ వెబ్‌సైట్‌లో పూర్తి పేజీ కనిపిస్తుంది.</p>`;
   document.getElementById('back').onclick=()=>{location.hash=''};window.scrollTo({top:0});
 }
-function route(){const h=location.hash.slice(1);if(h==='orphanage')return orphan();const s=S.find(x=>x.id===h);close();s?detail(s):home()}
+function route(){const h=location.hash.slice(1);close();if(h==='orphanage')return orphan();const s=S.find(x=>x.id===h);s?detail(s):home()}
 addEventListener('hashchange',route);route();bar();
-// ---------- login / sign up (preview only: nothing is sent or stored) ----------
+// load today's menu from the Google Sheet (falls back to the built-in copy)
+fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(!/^"?Section/i.test(t.trim()))throw 0;build(t);SOURCE='sheet';if(sheet.hidden)route()}).catch(()=>{});
+// ---------- login / sign up (preview: nothing is sent or stored) ----------
 function auth(mode){
-  sheet.hidden=false;
-  const L=mode==='login';
+  sheet.hidden=false;const L=mode==='login';
   panel.innerHTML=`<div class="tabs"><button id="tL" class="${L?'on':''}">Login · లాగిన్</button><button id="tS" class="${L?'':'on'}">Sign up · సైన్ అప్</button></div>
   <h3>${L?'Welcome back':'Create your account'}<span class="te">${L?'మళ్ళీ స్వాగతం':'మీ ఖాతా తెరవండి'}</span></h3>
   <form id="af">${L?'':'<label for="fName">Full name · <span class="te">పూర్తి పేరు</span></label><input id="fName" autocomplete="name">'}
   <label for="fPhone">Mobile number · <span class="te">మొబైల్ నంబర్</span></label><input id="fPhone" inputmode="tel" placeholder="10-digit mobile · 10 అంకెల నంబర్" autocomplete="tel">
   ${L?'':'<label for="fVill">Village / area · <span class="te">గ్రామం / ప్రాంతం</span></label><input id="fVill" placeholder="Oduru · ఓడూరు">'}
-  <div class="sumrow"><button class="btn" type="button" id="ax" style="background:transparent;color:var(--ink)">Close · మూసివేయి</button><button class="btn solid" type="submit">${L?'Send OTP · OTP పంపండి':'Sign up · సైన్ అప్'}</button></div><div id="am"></div></form>`;
+  <div class="sumrow"><button class="btn line" type="button" id="ax">Close · మూసివేయి</button><button class="btn solid" type="submit">${L?'Send OTP · OTP పంపండి':'Sign up · సైన్ అప్'}</button></div><div id="am"></div></form>`;
   document.getElementById('tL').onclick=()=>auth('login');document.getElementById('tS').onclick=()=>auth('signup');document.getElementById('ax').onclick=close;
   document.getElementById('af').onsubmit=e=>{e.preventDefault();const ph=document.getElementById('fPhone').value.replace(/\D/g,''),m=document.getElementById('am');
-    if(ph.length!==10){m.innerHTML='<div class="msg err">Please enter a 10-digit mobile number. · 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.</div>';return}
-    if(!L&&!document.getElementById('fName').value.trim()){m.innerHTML='<div class="msg err">Please enter your name. · దయచేసి మీ పేరు ఇవ్వండి.</div>';return}
-    m.innerHTML='<div class="msg">Accounts open soon. Until then please order on WhatsApp: +91 98663 78567. Nothing was saved. · ఖాతాలు త్వరలో. అప్పటివరకు వాట్సాప్‌లో ఆర్డర్ చేయండి.</div>'};
+    if(ph.length!==10){m.innerHTML='<div class="msg err">Kindly enter a 10-digit mobile number. · దయచేసి 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.</div>';return}
+    if(!L&&!document.getElementById('fName').value.trim()){m.innerHTML='<div class="msg err">Kindly enter your name. · దయచేసి మీ పేరు ఇవ్వండి.</div>';return}
+    m.innerHTML='<div class="msg">Thank you! Accounts open soon. Until then, kindly order on WhatsApp: +91 98663 78567. · ధన్యవాదాలు! ఖాతాలు త్వరలో. అప్పటివరకు దయచేసి వాట్సాప్‌లో ఆర్డర్ చేయండి.</div>'};
 }
 document.getElementById('loginBtn').onclick=()=>auth('login');
 document.getElementById('signupBtn').onclick=()=>auth('signup');
