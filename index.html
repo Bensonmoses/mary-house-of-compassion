@@ -150,6 +150,18 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.dcard{position:static}.deliver{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.deliver .d1{grid-column:1/-1}}
 @media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}.hphone{display:none}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.deliver{grid-template-columns:minmax(0,1fr)}footer{grid-template-columns:minmax(0,1fr)}.btn{padding:8px 13px}.home-tile{grid-template-columns:56px minmax(0,1fr)}.home-tile .go{grid-column:2;text-align:left}.brand{font-size:.95rem}.items li{grid-template-columns:minmax(0,1fr) auto}.items .add,.items .na{grid-column:1/-1;justify-self:start;text-align:left}.area{grid-template-columns:minmax(0,1fr)}}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:4px 0 28px}
+.door{position:relative;min-height:clamp(320px,40vw,460px);border-radius:24px;overflow:hidden;border:0;padding:0;cursor:pointer;color:#fff;text-align:center;font:inherit;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 14px 34px rgba(15,47,107,.22);transition:transform .18s}
+.door:hover{transform:translateY(-3px)}.door:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.door svg{position:absolute;inset:0;width:100%;height:100%}
+.door .cap{position:relative;width:100%;padding:70px 20px 24px;background:linear-gradient(rgba(5,14,36,0),rgba(5,14,36,.86) 38%,rgba(5,14,36,.94));display:flex;flex-direction:column;align-items:center;gap:4px}
+.door h2{font-size:clamp(2rem,4.4vw,2.9rem);color:#fff}
+.door .dte{color:var(--gold);font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:600}
+.door .dl{font-size:.88rem;color:#d6e2ff;max-width:34em}
+.door .enter{margin-top:8px;background:rgba(31,122,58,.9);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:600}
+.door .go2{margin-top:10px;background:var(--gold);color:#101a33;border-radius:999px;padding:9px 22px;font-weight:700;font-size:.95rem}
+@media(max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:340px}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
 /* centred like holyspiritprayerhouse.com */
 .sec-head{flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .notice,.promise,.fcard,footer,.dcard,.spec{text-align:center}
@@ -307,23 +319,37 @@ const rs=n=>'₹'+Math.round(n);
 let cart=[];try{cart=JSON.parse(localStorage.getItem('mh_cart3')||'[]')}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('mh_cart3',JSON.stringify(cart))}catch(e){}};
 const perUnit=(it,sel)=>{let add=0,mul=1;Object.entries(sel).forEach(([k,js])=>js.forEach(j=>{const c=G[k].c[j];add+=c[2]||0;if(c[4])mul*=c[4]}));return it.p*mul+add};
+const SHOP='<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="360" fill="#0f2f6b"/><path d="M0 0h600v70H0z" fill="#f2c14e"/><g fill="#fff" opacity=".9"><path d="M0 70h60l-30 26z"/><path d="M120 70h60l-30 26z"/><path d="M240 70h60l-30 26z"/><path d="M360 70h60l-30 26z"/><path d="M480 70h60l-30 26z"/></g><g fill="#d9a326" opacity=".85"><path d="M60 70h60l-30 26z"/><path d="M180 70h60l-30 26z"/><path d="M300 70h60l-30 26z"/><path d="M420 70h60l-30 26z"/><path d="M540 70h60l-30 26z"/></g><g fill="#1d4fa3"><rect x="30" y="120" width="250" height="12" rx="3"/><rect x="30" y="190" width="250" height="12" rx="3"/><rect x="320" y="120" width="250" height="12" rx="3"/><rect x="320" y="190" width="250" height="12" rx="3"/></g><g><circle cx="60" cy="104" r="15" fill="#d63b2a"/><circle cx="92" cy="104" r="15" fill="#e8a23a"/><circle cx="124" cy="104" r="15" fill="#2f8a3c"/><circle cx="156" cy="104" r="15" fill="#d63b2a"/><circle cx="188" cy="104" r="15" fill="#f2c14e"/><circle cx="220" cy="104" r="15" fill="#9ccf4a"/><circle cx="252" cy="104" r="15" fill="#e8a23a"/></g><g><rect x="45" y="150" width="28" height="40" rx="4" fill="#f2c14e"/><rect x="80" y="156" width="28" height="34" rx="4" fill="#fff"/><rect x="115" y="146" width="28" height="44" rx="4" fill="#9ccf4a"/><rect x="150" y="152" width="28" height="38" rx="4" fill="#e8a23a"/><rect x="185" y="146" width="28" height="44" rx="4" fill="#fff"/><rect x="220" y="156" width="28" height="34" rx="4" fill="#d63b2a"/></g><g><path d="M335 120c0-22 30-22 30 0z" fill="#fff"/><path d="M372 120c0-22 30-22 30 0z" fill="#f6c770"/><path d="M409 120c0-22 30-22 30 0z" fill="#fff"/><path d="M446 120c0-22 30-22 30 0z" fill="#f6c770"/><path d="M483 120c0-22 30-22 30 0z" fill="#fff"/><path d="M520 120c0-22 30-22 30 0z" fill="#f6c770"/></g><g><rect x="340" y="140" width="40" height="50" rx="6" fill="#f29b2e"/><rect x="390" y="140" width="40" height="50" rx="6" fill="#9ccf4a"/><rect x="440" y="140" width="40" height="50" rx="6" fill="#d63b2a"/><rect x="490" y="140" width="40" height="50" rx="6" fill="#f29b2e"/></g><path d="M240 250h120l-14 70h-92z" fill="#f2c14e"/><path d="M262 250c0-30 76-30 76 0" stroke="#f2c14e" stroke-width="8" fill="none"/><circle cx="276" cy="244" r="12" fill="#2f8a3c"/><circle cx="300" cy="240" r="12" fill="#d63b2a"/><circle cx="324" cy="244" r="12" fill="#e8a23a"/></svg>';
+const ROAD='<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4fa3"/><stop offset="1" stop-color="#f6c770"/></linearGradient></defs><rect width="600" height="360" fill="url(#sky)"/><circle cx="470" cy="120" r="44" fill="#ffe08a"/><path d="M0 220 Q150 170 300 215 T600 205 V360 H0z" fill="#2f8a3c"/><path d="M0 250 Q160 215 320 245 T600 238 V360 H0z" fill="#1f6a30"/><path d="M230 360 L292 226 L308 226 L370 360z" fill="#3a3f4b"/><g stroke="#f2c14e" stroke-width="5" stroke-dasharray="16 16"><path d="M300 232 L300 360"/></g><g fill="#1a4d25"><path d="M90 230 c0-50 4-70 6-90 c2 20 6 40 6 90z"/><path d="M520 222 c0-50 4-70 6-90 c2 20 6 40 6 90z"/></g><g fill="#2f8a3c"><path d="M96 140 c-30 0 -46 14 -52 24 c20 -8 38 -10 52 -6z"/><path d="M96 140 c30 0 46 14 52 24 c-20 -8 -38 -10 -52 -6z"/><path d="M96 140 c-14 -22 -34 -26 -44 -24 c18 6 30 14 44 24z"/><path d="M526 132 c-30 0 -46 14 -52 24 c20 -8 38 -10 52 -6z"/><path d="M526 132 c30 0 46 14 52 24 c-20 -8 -38 -10 -52 -6z"/></g><g transform="translate(218 262)"><path d="M10 54 V30 C10 22 16 18 24 18 H118 C126 18 132 22 136 30 L150 46 V54z" fill="#f2c14e"/><path d="M28 24 h36 v18 h-36z M72 24 h36 v18 h-36z" fill="#c9d3e6"/><path d="M114 24 h10 l12 18 h-22z" fill="#c9d3e6"/><circle cx="40" cy="56" r="12" fill="#0f2f6b"/><circle cx="118" cy="56" r="12" fill="#0f2f6b"/><circle cx="40" cy="56" r="5" fill="#c9d3e6"/><circle cx="118" cy="56" r="5" fill="#c9d3e6"/></g></svg>';
 function home(){
-  const specials=S.flatMap(s=>s.items.filter(it=>it.sp&&it.av).map(it=>({s,it})));
   view.innerHTML=`${NOTICE.map(([en,te])=>`<div class="notice">${esc(en)}<span class="te">${esc(te)}</span></div>`).join('')}
-  <div class="deliver"><div class="d1">${VAN}<span><h3>Home delivery available</h3><span class="te">హోమ్ డెలివరీ అందుబాటులో ఉంది</span></span></div>
-   <div class="d2"><b>Within Oduru: free · ఓడూరులో: ఉచితం</b><p>We deliver to your door at no extra cost.</p><p class="te">అదనపు ఛార్జీ లేకుండా మీ ఇంటి వద్దకే అందిస్తాము.</p></div>
-   <div class="d3"><b>Outside Oduru · ఓడూరు వెలుపల</b><p>A small delivery charge based on distance. We will confirm it with you before delivery.</p><p class="te">దూరాన్ని బట్టి చిన్న డెలివరీ ఛార్జీ ఉంటుంది. డెలివరీకి ముందే మీకు తెలియజేస్తాము.</p></div></div>
+  <div class="doors">
+   <button class="door" data-go="supermarket">${SHOP}<span class="cap"><h2>Supermarket</h2><span class="te dte">సూపర్ మార్కెట్</span><span class="dl">Tiffins · Meals · Juices · Fruits &amp; Vegetables · Groceries</span><span class="dl te">టిఫిన్స్ · భోజనం · జ్యూస్‌లు · పండ్లు &amp; కూరగాయలు · కిరాణా</span><span class="enter">Free home delivery in Oduru · ఓడూరులో ఉచిత డెలివరీ</span><span class="go2">Shop now · కొనండి →</span></span></button>
+   <button class="door" data-go="travels">${ROAD}<span class="cap"><h2>Travels</h2><span class="te dte">ట్రావెల్స్</span><span class="dl">Local trips · Station &amp; airport drops · Family &amp; church events</span><span class="dl te">లోకల్ ప్రయాణాలు · స్టేషన్ &amp; ఎయిర్‌పోర్ట్ డ్రాప్ · కుటుంబ &amp; చర్చి కార్యక్రమాలు</span><span class="enter">Pick-up from your home · ఇంటి వద్ద నుండే పికప్</span><span class="go2">Book a ride · బుక్ చేయండి →</span></span></button>
+  </div>
   <div class="promise">${HEART}<span><b>Everything earned here goes towards the daily needs of the children at Mary House of Compassion Trust. Thank you for shopping with us and being part of their care.</b><span class="te">ఇక్కడ వచ్చే ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ పిల్లల రోజువారీ అవసరాలకే ఉపయోగించబడుతుంది. మా వద్ద కొనుగోలు చేసి వారి సంరక్షణలో భాగమైనందుకు ధన్యవాదాలు.</span></span></div>
-  ${specials.length?`<div class="sec-head"><div><h2>Today's specials</h2><p class="te">ఈరోజు ప్రత్యేకం</p></div></div>
-  <div class="specs">${specials.map(({s,it})=>`<button class="spec" data-s="${s.id}" data-i="${it.i}"><b>${esc(it.en)}</b><span class="te">${esc(it.te)}</span><small>${rs(it.p)} · ${s.en} · ${s.te}</small></button>`).join('')}</div>`:''}
-  <div class="sec-head" id="services"><div><h2>Our services</h2><p class="te">మా సేవలు</p></div><p>Choose a service to see the menu and order · <span class="te">మెనూ చూసి ఆర్డర్ చేయడానికి ఒక సేవను ఎంచుకోండి</span></p></div>
-  <div class="grid">${S.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when[0]}<br><span class="te" style="font-size:.82rem;font-weight:600;display:inline">${s.when[1]}</span></span></span></button>`).join('')}</div>
   <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Our Children's Home · Mary House of Compassion Trust</h3><span class="te">మా పిల్లల గృహం · మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><span class="when">Every order helps care for our children · <span class="te" style="display:inline;font-size:.82rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లల సంరక్షణకు తోడ్పడుతుంది</span></span></span><span class="go">Visit the home →<br><span class="te" style="font-size:.85rem">గృహాన్ని చూడండి →</span></span></button>
   <section class="founders"><div class="sec-head"><div><h2>Founders</h2><p class="te">స్థాపకులు</p></div></div>
   <div class="fgrid">
    <div class="fcard"><span class="role">FOUNDER · స్థాపకులు</span><h3>Bishop P. Moses</h3><span class="te">బిషప్ పి. మోషే</span><p>Founder &amp; Senior Bishop, Holy Spirit Prayer House (IPC), Oduru. Founder and Director of Mary House of Compassion Trust.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC), ఓడూరు స్థాపకులు &amp; సీనియర్ బిషప్. మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ స్థాపకులు మరియు డైరెక్టర్.</p></div>
    <div class="fcard"><span class="role">CO-FOUNDER · సహ స్థాపకులు</span><h3>Bro. Billygraham Moses</h3><span class="te">బ్రదర్ బిలీగ్రాహం మోషే</span><p>Co-Founder &amp; Minister, Holy Spirit Prayer House (IPC). For orders, deliveries and bookings, please call or WhatsApp <a href="tel:+919866378567">+91 98663 78567</a>.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC) సహ స్థాపకులు &amp; పరిచారకులు. ఆర్డర్లు, డెలివరీ, బుకింగ్‌ల కొరకు దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.</p></div>
   </div></section>`;
+  view.querySelectorAll('.door').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+  window.scrollTo({top:0});
+}
+function market(){
+  const shop=S.filter(s=>s.id!=='travels');
+  const specials=shop.flatMap(s=>s.items.filter(it=>it.sp&&it.av).map(it=>({s,it})));
+  view.innerHTML=`<button class="back" id="back">← Home · హోమ్</button>
+  <div class="sec-head"><div><h2>Supermarket</h2><p class="te">సూపర్ మార్కెట్</p></div><p>Choose a section to see the menu and order · <span class="te">మెనూ చూసి ఆర్డర్ చేయడానికి ఒక విభాగాన్ని ఎంచుకోండి</span></p></div>
+  <div class="deliver"><div class="d1">${VAN}<span><h3>Home delivery available</h3><span class="te">హోమ్ డెలివరీ అందుబాటులో ఉంది</span></span></div>
+   <div class="d2"><b>Within Oduru: free · ఓడూరులో: ఉచితం</b><p>We deliver to your door at no extra cost.</p><p class="te">అదనపు ఛార్జీ లేకుండా మీ ఇంటి వద్దకే అందిస్తాము.</p></div>
+   <div class="d3"><b>Outside Oduru · ఓడూరు వెలుపల</b><p>A small delivery charge based on distance. We will confirm it with you before delivery.</p><p class="te">దూరాన్ని బట్టి చిన్న డెలివరీ ఛార్జీ ఉంటుంది. డెలివరీకి ముందే మీకు తెలియజేస్తాము.</p></div></div>
+  ${specials.length?`<div class="sec-head"><div><h2>Today's specials</h2><p class="te">ఈరోజు ప్రత్యేకం</p></div></div>
+  <div class="specs">${specials.map(({s,it})=>`<button class="spec" data-s="${s.id}" data-i="${it.i}"><b>${esc(it.en)}</b><span class="te">${esc(it.te)}</span><small>${rs(it.p)} · ${s.en} · ${s.te}</small></button>`).join('')}</div>`:''}
+  <div class="grid">${shop.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when[0]}<br><span class="te" style="font-size:.82rem;font-weight:600;display:inline">${s.when[1]}</span></span></span></button>`).join('')}</div>`;
+  document.getElementById('back').onclick=()=>{location.hash=''};
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
   view.querySelectorAll('.spec').forEach(b=>b.onclick=()=>{const s=S.find(x=>x.id===b.dataset.s);custom(s,s.items.find(x=>x.i==b.dataset.i))});
   window.scrollTo({top:0});
@@ -332,7 +358,7 @@ function row(s,it,r){const tr=s.id==='travels';return `<li class="${it.av?'':'of
 function detail(s){
   const tr=s.id==='travels';let r=0;
   const groups=[];s.items.forEach(it=>{const k=it.grp||'';let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,te:it.grpTe,list:[]});g.list.push(it)});
-  view.innerHTML=`<button class="back" id="back">← All services · అన్ని సేవలు</button>
+  view.innerHTML=`<button class="back" id="back">${tr?'← Home · హోమ్':'← Supermarket · సూపర్ మార్కెట్'}</button>
   <div class="detail"><div class="dcard">${ICON[s.id]}<h2>${s.en}</h2><div class="te">${s.te}</div><p>${s.about[0]}</p><p class="te">${s.about[1]}</p>
   <dl>${s.info.map(([k,kt,v,vt])=>`<dt>${k}<br><span class="te" style="font-size:.8rem">${kt}</span></dt><dd>${v}<span class="te">${vt}</span></dd>`).join('')}</dl>
   <a class="btn solid" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Mary House Supermarket & Services, I would like to '+(tr?'book a ride':'order from '+s.en))}">WhatsApp · వాట్సాప్</a>
@@ -341,7 +367,7 @@ function detail(s){
   <div><div class="sec-head"><div><h2>${tr?'Trips &amp; fares':'Menu &amp; prices'}</h2><p class="te">${tr?'ప్రయాణాలు &amp; ఛార్జీలు':'మెనూ &amp; ధరలు'}</p></div><p>Most ordered first · <span class="te">ఎక్కువ ఆర్డర్లు ముందుగా</span></p></div>
   ${groups.map(g=>`${g.k?`<div class="sub">${esc(g.k)}<span>${esc(g.te)}</span></div>`:''}<ul class="items">${g.list.map(it=>row(s,it,r++)).join('')}</ul>`).join('')}
   <p class="note">Menu, prices and availability are updated daily. · మెనూ, ధరలు, లభ్యత ప్రతిరోజు నవీకరించబడతాయి.</p></div></div>`;
-  document.getElementById('back').onclick=()=>{location.hash=''};
+  document.getElementById('back').onclick=()=>{location.hash=tr?'':'supermarket'};
   view.querySelectorAll('.add').forEach(b=>b.onclick=()=>custom(s,s.items.find(x=>x.i==b.dataset.i)));
   window.scrollTo({top:0});
 }
@@ -398,14 +424,14 @@ const ORPH='https://holyspiritprayerhouse.com/orphanage.html';
 function orphan(){
   const same=/holyspiritprayerhouse\.com$/.test(location.hostname);
   if(same||/github\.io$|maryhouseservices\.cloud$/.test(location.hostname)){
-    view.innerHTML=`<button class="back" id="back">← All services · అన్ని సేవలు</button><iframe id="orf" src="${same?'/orphanage.html':ORPH}" title="Mary House of Compassion Trust" style="width:100%;border:0;border-radius:18px;height:85vh;display:block;background:#fff"></iframe>`;
+    view.innerHTML=`<button class="back" id="back">← Home · హోమ్</button><iframe id="orf" src="${same?'/orphanage.html':ORPH}" title="Mary House of Compassion Trust" style="width:100%;border:0;border-radius:18px;height:85vh;display:block;background:#fff"></iframe>`;
     document.getElementById('back').onclick=()=>{location.hash=''};
     const f=document.getElementById('orf');
     f.onload=()=>{try{const d=f.contentDocument;const st=d.createElement('style');st.textContent='#site-header,#site-footer{display:none!important}body{padding-top:0!important}';d.head.appendChild(st);
       const fit=()=>{f.style.height=d.documentElement.scrollHeight+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}};
     window.scrollTo({top:0});return;
   }
-  view.innerHTML=`<button class="back" id="back">← All services · అన్ని సేవలు</button>
+  view.innerHTML=`<button class="back" id="back">← Home · హోమ్</button>
   <div class="detail"><div class="dcard">${HEART.replace('<svg','<svg style="width:84px;height:84px"')}<h2>Our Children's Home</h2><div class="te">మా పిల్లల గృహం</div>
   <p>Mary House of Compassion Trust, Oduru. Everything earned at Mary House Supermarket &amp; Services goes towards these children.</p><p class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్, ఓడూరు. మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్ ఆదాయం అంతా ఈ పిల్లల కొరకే.</p>
   <div class="big">15</div><p style="margin-top:2px">children in our home · <span class="te">మా గృహంలో పిల్లలు</span></p>
@@ -417,7 +443,7 @@ function orphan(){
   <p class="note">On the live website, this section shows the full, up-to-date page for our children's home. · లైవ్ వెబ్‌సైట్‌లో పూర్తి పేజీ కనిపిస్తుంది.</p>`;
   document.getElementById('back').onclick=()=>{location.hash=''};window.scrollTo({top:0});
 }
-function route(){const h=location.hash.slice(1);close();if(h==='orphanage')return orphan();const s=S.find(x=>x.id===h);s?detail(s):home()}
+function route(){const h=location.hash.slice(1);close();if(h==='orphanage')return orphan();if(h==='supermarket')return market();const s=S.find(x=>x.id===h);s?detail(s):home()}
 addEventListener('hashchange',route);route();bar();
 // load today's menu from the Google Sheet (falls back to the built-in copy)
 fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(!/^"?Section/i.test(t.trim()))throw 0;build(t);SOURCE='sheet';if(sheet.hidden)route()}).catch(()=>{});
