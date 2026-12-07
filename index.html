@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Andhra tiffins, meals, juices, fruits, groceries and travels in Oduru. Profits support the children of Mary House of Compassion Trust.">
+<meta name="description" content="Mary House Supermarket & Services, Oduru: tiffins, meals, juices, fruits, vegetables, groceries and travels. Free home delivery in Oduru. Everything earned supports the children of Mary House of Compassion Trust.">
+<meta name="theme-color" content="#0f2f6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mary House">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
@@ -162,6 +169,38 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold
 .door .go2{margin-top:10px;background:var(--gold);color:#101a33;border-radius:999px;padding:9px 22px;font-weight:700;font-size:.95rem}
 @media(max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:340px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
+.home-tile .trust{display:block;font-size:.86rem;color:#d6e2ff;margin-top:6px}.home-tile .trust .te{display:inline;font-size:.84rem;color:#d6e2ff;font-weight:400}
+.getapp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:28px;text-align:left}
+.getapp img{width:64px;height:64px;border-radius:16px}
+.getapp b{display:block;font:700 1.1rem "Playfair Display",Georgia,serif}.getapp p{margin:2px 0 0;font-size:.88rem;color:var(--soft)}
+.getapp .btn{margin-top:10px}
+.hact{display:flex;align-items:center;gap:10px;transition:opacity .25s,transform .25s}
+header.scrolled .hact{opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden}
+/* mobile: same rules as holyspiritprayerhouse.com (max-width 768px / 480px) */
+@media(max-width:768px){
+ .strip{font-size:.74rem;padding-block:6px;text-align:center}.strip span:nth-child(2){display:none}
+ header{flex-wrap:nowrap;gap:10px;padding-block:8px}
+ .brand{font-size:1rem;flex:1;min-width:0}.brand small{font-size:.68rem;letter-spacing:.06em}.brand em{display:none}.mark{width:36px;height:36px}
+ .hact{flex-direction:column;align-items:stretch;gap:4px;flex:none}.hphone{display:none}
+ header .btn{padding:4px 10px;font-size:.72rem;min-height:30px;border-width:1.5px;justify-content:center}
+ main{padding-block:20px 40px}
+ .sec-head{margin-bottom:1.25rem}.sec-head h2{font-size:1.8rem}.sec-head p{font-size:1.05rem;line-height:1.85}.sec-head .te{font-size:1.2rem}
+ .door{min-height:430px}.door .cap{padding:36px 16px 22px}.door h2{font-size:2.2rem}.door .dl{font-size:.84rem}
+ .promise{padding:16px}.promise b{font-size:1.02rem}.promise .te{font-size:.95rem}
+ .tile h3,.fcard h3{font-size:1.12rem}.fcard p,.tile .when{font-size:.9rem}
+ .detail{gap:18px}.dcard{padding:22px 18px}.dcard h2{font-size:1.8rem}
+ .panel{padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+ .opt{font-size:.82rem;padding:7px 10px}
+ .cartbar{right:12px;left:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ footer{grid-template-columns:minmax(0,1fr);text-align:center}
+}
+@media(max-width:480px){
+ .door h2{font-size:1.9rem}
+ .btn{padding:.72rem 1.4rem;font-size:.88rem}
+ header .btn{padding:4px 10px;font-size:.72rem}
+ .getapp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+}
+
 /* centred like holyspiritprayerhouse.com */
 .sec-head{flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .notice,.promise,.fcard,footer,.dcard,.spec{text-align:center}
@@ -185,9 +224,11 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold
     <svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f2c14e"/><path d="M20 30s-9-5.5-9-11.5A4.8 4.8 0 0 1 20 16a4.8 4.8 0 0 1 9 2.5C29 24.5 20 30 20 30z" fill="#0f2f6b"/></svg>
     <span>Mary House Supermarket &amp; Services<small>మేరీ హౌస్ సూపర్ మార్కెట్ &amp; సర్వీసెస్</small><em>Supporting Mary House of Compassion Trust</em></span>
   </a>
+  <div class="hact" id="hact">
   <a class="hphone" href="tel:+919866378567">Call / WhatsApp · కాల్ / వాట్సాప్<b>+91 98663 78567</b></a>
   <button class="btn ghost" id="loginBtn">Login · లాగిన్</button>
   <button class="btn solid" id="signupBtn">Sign up · సైన్ అప్</button>
+  </div>
 </header>
 
 <main class="pad" id="view"></main>
@@ -327,14 +368,16 @@ function home(){
    <button class="door" data-go="supermarket">${SHOP}<span class="cap"><h2>Supermarket</h2><span class="te dte">సూపర్ మార్కెట్</span><span class="dl">Tiffins · Meals · Juices · Fruits &amp; Vegetables · Groceries</span><span class="dl te">టిఫిన్స్ · భోజనం · జ్యూస్‌లు · పండ్లు &amp; కూరగాయలు · కిరాణా</span><span class="enter">Free home delivery in Oduru · ఓడూరులో ఉచిత డెలివరీ</span><span class="go2">Shop now · కొనండి →</span></span></button>
    <button class="door" data-go="travels">${ROAD}<span class="cap"><h2>Travels</h2><span class="te dte">ట్రావెల్స్</span><span class="dl">Local trips · Station &amp; airport drops · Family &amp; church events</span><span class="dl te">లోకల్ ప్రయాణాలు · స్టేషన్ &amp; ఎయిర్‌పోర్ట్ డ్రాప్ · కుటుంబ &amp; చర్చి కార్యక్రమాలు</span><span class="enter">Pick-up from your home · ఇంటి వద్ద నుండే పికప్</span><span class="go2">Book a ride · బుక్ చేయండి →</span></span></button>
   </div>
+  <div class="getapp" id="getapp" hidden><img src="icons/icon-192.png" alt=""><span><b>Get the Mary House app</b><span class="te" style="font-weight:600">మేరీ హౌస్ యాప్ పొందండి</span><p id="appHow">Free. Order in one tap from your home screen. · ఉచితం. మీ హోమ్ స్క్రీన్ నుండి ఒక్క టచ్‌తో ఆర్డర్ చేయండి.</p><button class="btn solid" id="installBtn" hidden>Install app · యాప్ ఇన్‌స్టాల్ చేయండి</button></span></div>
   <div class="promise">${HEART}<span><b>Everything earned here goes towards the daily needs of the children at Mary House of Compassion Trust. Thank you for shopping with us and being part of their care.</b><span class="te">ఇక్కడ వచ్చే ఆదాయం అంతా మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ పిల్లల రోజువారీ అవసరాలకే ఉపయోగించబడుతుంది. మా వద్ద కొనుగోలు చేసి వారి సంరక్షణలో భాగమైనందుకు ధన్యవాదాలు.</span></span></div>
-  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Our Children's Home · Mary House of Compassion Trust</h3><span class="te">మా పిల్లల గృహం · మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span><span class="when">Every order helps care for our children · <span class="te" style="display:inline;font-size:.82rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లల సంరక్షణకు తోడ్పడుతుంది</span></span></span><span class="go">Visit the home →<br><span class="te" style="font-size:.85rem">గృహాన్ని చూడండి →</span></span></button>
+  <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Our Children's Home</h3><span class="te">మా పిల్లల గృహం</span><span class="trust">Mary House of Compassion Trust<br><span class="te">మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్</span></span><span class="when">Every order helps care for our children · <span class="te" style="display:inline;font-size:.82rem;color:#d6e2ff">ప్రతి ఆర్డర్ మా పిల్లల సంరక్షణకు తోడ్పడుతుంది</span></span></span><span class="go">Visit the home →<br><span class="te" style="font-size:.85rem">గృహాన్ని చూడండి →</span></span></button>
   <section class="founders"><div class="sec-head"><div><h2>Founders</h2><p class="te">స్థాపకులు</p></div></div>
   <div class="fgrid">
    <div class="fcard"><span class="role">FOUNDER · స్థాపకులు</span><h3>Bishop P. Moses</h3><span class="te">బిషప్ పి. మోజెష్</span><p>Founder &amp; Senior Bishop, Holy Spirit Prayer House (IPC), Oduru. Founder and Director of Mary House of Compassion Trust.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC), ఓడూరు స్థాపకులు &amp; సీనియర్ బిషప్. మేరీ హౌస్ ఆఫ్ కంపాషన్ ట్రస్ట్ స్థాపకులు మరియు డైరెక్టర్.</p></div>
    <div class="fcard"><span class="role">CO-FOUNDER · సహ స్థాపకులు</span><h3>Bro. Billygraham Moses</h3><span class="te">బ్రదర్ బిలీగ్రాహం మోజెష్</span><p>Co-Founder &amp; Minister, Holy Spirit Prayer House (IPC). For orders, deliveries and bookings, please call or WhatsApp <a href="tel:+919866378567">+91 98663 78567</a>.</p><p class="te">హోలీ స్పిరిట్ ప్రేయర్ హౌస్ (IPC) సహ స్థాపకులు &amp; పరిచారకులు. ఆర్డర్లు, డెలివరీ, బుకింగ్‌ల కొరకు దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.</p></div>
   </div></section>`;
   view.querySelectorAll('.door').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+  showGetApp();
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
   window.scrollTo({top:0});
 }
@@ -462,6 +505,18 @@ function auth(mode){
     if(!L&&!document.getElementById('fName').value.trim()){m.innerHTML='<div class="msg err">Please enter your name. · దయచేసి మీ పేరు ఇవ్వండి.</div>';return}
     m.innerHTML='<div class="msg">Thank you! Online accounts are coming soon. Until then, please order on WhatsApp: +91 98663 78567. · ధన్యవాదాలు! ఆన్‌లైన్ ఖాతాలు త్వరలో అందుబాటులోకి వస్తాయి. అప్పటివరకు దయచేసి వాట్సాప్‌లో ఆర్డర్ చేయండి.</div>'};
 }
+// ---------- install as an app (free web app; works on Android and iPhone) ----------
+var deferred=null;
+var standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function showGetApp(){const g=document.getElementById('getapp');if(!g||typeof standalone!=='function'||standalone())return;
+  if(deferred){g.hidden=false;const b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;g.hidden=true}}
+  else if(ios){g.hidden=false;document.getElementById('appHow').innerHTML='On iPhone: tap <b style="display:inline;font:inherit;font-weight:700">Share</b>, then <b style="display:inline;font:inherit;font-weight:700">Add to Home Screen</b>. · ఐఫోన్‌లో: Share నొక్కి, Add to Home Screen ఎంచుకోండి.'}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showGetApp()});
+addEventListener('appinstalled',()=>{const g=document.getElementById('getapp');if(g)g.hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|claudeusercontent/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+{let lastY=scrollY;const hd=document.querySelector('header');
+ addEventListener('scroll',()=>{const y=scrollY;if(y>lastY+4&&y>90)hd.classList.add('scrolled');else if(y<lastY-4||y<60)hd.classList.remove('scrolled');lastY=y},{passive:true});}
 document.getElementById('loginBtn').onclick=()=>auth('login');
 document.getElementById('signupBtn').onclick=()=>auth('signup');
 }
