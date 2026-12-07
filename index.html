@@ -58,6 +58,11 @@ main{padding-block:36px 48px}
 .badge.t{background:var(--sap2);color:#fff}
 .tag{display:inline-block;margin-left:8px;background:var(--gold);color:#0b1f47;font:700 11px Inter,"Noto Sans Telugu",sans-serif;border-radius:999px;padding:2px 8px;vertical-align:2px}
 .sec-head .te{font-size:clamp(1.4rem,3vw,2rem);font-weight:600;color:var(--ink)}
+.promise{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:linear-gradient(90deg,rgba(242,193,78,.22),rgba(242,193,78,.06));border-left:5px solid var(--gold);border-radius:14px;padding:14px 18px;margin:0 0 20px}
+.promise svg{width:48px;height:48px}
+.promise b{display:block;font:700 1.12rem/1.35 "Playfair Display",Georgia,serif}
+.promise .te{display:block;font-size:.98rem;color:var(--soft);margin-top:4px}
+.dpromise{border-top:1px solid rgba(255,255,255,.2);margin-top:16px;padding-top:12px;font-size:.88rem;color:var(--gold)}
 .home-tile{margin-top:16px;width:100%;background:var(--sap);color:#fff;border-color:var(--gold);grid-template-columns:64px minmax(0,1fr) auto}
 .home-tile .te{color:var(--gold)}.home-tile .when{color:#d6e2ff}
 .home-tile .go{font:700 15px Inter,sans-serif;color:var(--gold);white-space:nowrap}
@@ -182,6 +187,7 @@ try{cart=JSON.parse(localStorage.getItem('mh_cart')||'{}')}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('mh_cart',JSON.stringify(cart))}catch(e){}};
 function home(){
   view.innerHTML=`<div class="sec-head" id="services"><div><h2>Our services</h2><p class="te" style="margin:4px 0 0">మా సేవలు</p></div><p>Tap a service · <span class="te" style="font-size:16px;color:inherit">సేవను ఎంచుకోండి</span></p></div>
+  <div class="promise">${HEART}<span><b>Every order you place here feeds, clothes and schools a child at Mary House. Nothing you spend is wasted.</b><span class="te">మీరు చేసే ప్రతి ఆర్డర్ మా పిల్లల భోజనానికి, బట్టలకు, చదువుకు సహాయం. మీ ప్రతి రూపాయి వారి కోసమే.</span></span></div>
   <div class="grid">${S.map((s,i)=>`<button class="tile" data-id="${s.id}">${i===0?'<span class="badge">Most ordered · ఎక్కువ ఆర్డర్లు</span>':i===1?'<span class="badge t">Trending · ట్రెండింగ్</span>':''}${ICON[s.id]}<span><h3>${s.en}</h3><span class="te">${s.te}</span><span class="when">${s.when}</span></span></button>`).join('')}</div>
   <button class="tile home-tile" data-id="orphanage">${HEART}<span><h3>Orphanage Home</h3><span class="te">అనాథ పిల్లల గృహం</span><span class="when">Mary House of Compassion Trust · every order supports our children</span></span><span class="go">Visit →</span></button>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
@@ -191,7 +197,8 @@ function detail(s){
   view.innerHTML=`<button class="back" id="back">← All services</button>
   <div class="detail"><div class="dcard">${ICON[s.id]}<h2>${s.en}</h2><div class="te">${s.te}</div><p>${s.about}</p>
   <dl>${s.info.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-  <button class="btn solid" id="dOrder">${s.id==='travels'?'Book a ride':'Order now'}</button></div>
+  <button class="btn solid" id="dOrder">${s.id==='travels'?'Book a ride':'Order now'}</button>
+  <div class="dpromise">Every order supports the children of Mary House – nothing you spend is wasted.<span class="te" style="display:block;color:#d6e2ff;font-size:.88rem">మీ ప్రతి రూపాయి మా పిల్లల అవసరాల కోసమే.</span></div></div>
   <div><div class="sec-head"><div><h2>${s.id==='travels'?'Trips & fares':'Menu & prices'}</h2></div></div>
   <ul class="items">${s.items.map(([n,t,p,c,i],r)=>{const k=s.id+i;return `<li><span><b>${n}</b>${r<2?'<span class="tag">Popular · ఎక్కువ ఆర్డర్</span>':''}<span class="te">${t}</span></span><span class="price">₹${p}</span><button class="add ${cart[k]?'on':''}" data-k="${k}">${cart[k]?'Added':'Add'}</button></li>`}).join('')}</ul>
   <p class="note">Prices and timings are sample figures for this preview; change them before opening.</p></div></div>`;
@@ -201,7 +208,7 @@ function detail(s){
   window.scrollTo({top:0});
 }
 function price(k){let r={};for(const s of S)s.items.forEach(it=>{if(s.id+it[4]===k)r={n:it[0],p:it[2]}});return r}
-function bar(){const ks=Object.keys(cart);const el=document.getElementById('cartbar');el.hidden=!ks.length;if(!ks.length)return;const tot=ks.reduce((a,k)=>a+(price(k).p||0),0);document.getElementById('cartTxt').textContent=`${ks.length} item${ks.length>1?'s':''} · ₹${tot}`}
+function bar(){const ks=Object.keys(cart);const el=document.getElementById('cartbar');el.hidden=!ks.length;if(!ks.length)return;const tot=ks.reduce((a,k)=>a+(price(k).p||0),0);document.getElementById('cartTxt').textContent=`${ks.length} item${ks.length>1?'s':''} · ₹${tot} · this order helps our children`}
 document.getElementById('orderBtn').onclick=()=>{const t=document.getElementById('cartTxt');t.textContent='WhatsApp ordering connects when the site goes live. Please call +91 90000 00000.'};
 // ---------- Orphanage Home: text is read live from the church website, so updates there show here ----------
 const HEART='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2c14e"/><path d="M32 50s-15-9-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19z" fill="#0f2f6b"/></svg>';
