@@ -1,9 +1,10 @@
-# Mary House of Compassion
+# Mary House Supermarket & Services
 
-Kitchen · Mart · Travels – Oduru, West Godavari, Andhra Pradesh.
+Tiffins · Meals · Juices · Fruits & Vegetables · Groceries · Travels – Oduru, West Godavari, Andhra Pradesh.
+Everything earned supports the children of **Mary House of Compassion Trust**.
 
-Tiffins, meals, juices, fruits, groceries and travels. Profits support the children of **Mary House of Compassion Trust**.
+Live site: https://maryhouseservices.cloud
 
-Live site: https://bensonmoses.github.io/mary-house-of-compassion/
-
-The *Orphanage Home* section shows the live page from https://holyspiritprayerhouse.com/orphanage.html, so updates there appear here automatically.
+- Daily menu comes from a Google Sheet (read on every visit).
+- Installable as a free app (PWA): open the site on a phone and tap Install / Add to Home Screen.
+- The *Our Children's Home* section shows the live page from https://holyspiritprayerhouse.com/orphanage.html.
